@@ -1,0 +1,54 @@
+{
+  "protectionBefore": "已开启",
+  "protectionConfirm": {
+    "box": {
+      "x": 556.5,
+      "y": 252,
+      "width": 490,
+      "height": 295
+    },
+    "message": "确认关闭该游戏的登录保护吗？关闭后，使用账号密码登录时，将不再进行短信或邮件验证。",
+    "submit": "确认关闭",
+    "toastVisible": 0
+  },
+  "protectionAfterCancel": "已开启",
+  "protectionAfterConfirm": "未开启",
+  "deviceBefore": 4,
+  "deviceConfirm": {
+    "box": {
+      "x": 556.5,
+      "y": 252,
+      "width": 490,
+      "height": 295
+    },
+    "message": "确认要注销该登录设备吗？注销后，该设备上的登录状态将被清除，下次游玩时需重新登录。",
+    "submit": "确认注销",
+    "toastVisible": 1
+  },
+  "deviceAfterConfirm": 3,
+  "freezeBefore": "已冻结",
+  "freezeConfirm": {
+    "box": {
+      "x": 556.5,
+      "y": 252,
+      "width": 490,
+      "height": 295
+    },
+    "message": "确认要解除该游戏的登录冻结吗？解除后，你可以正常登录此游戏。",
+    "submit": "确认解冻",
+    "toastVisible": 1
+  },
+  "freezeAfterConfirm": "未冻结",
+  "logoutConfirm": {
+    "box": {
+      "x": 556.5,
+      "y": 252,
+      "width": 490,
+      "height": 295
+    },
+    "message": "确认要安全退出当前账号吗？退出后，再次访问账号中心需要重新登录。",
+    "submit": "确认退出",
+    "toastVisible": 1
+  },
+  "toastAfterLogout": "退出登录为原型占位，不处理真实登录态"
+}

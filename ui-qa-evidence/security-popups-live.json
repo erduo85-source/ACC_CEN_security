@@ -1,0 +1,592 @@
+{
+  "collectedAt": "2026-06-18T03:59:45.918Z",
+  "url": "file:///C:/Users/Earond/Documents/%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/prototype/index.html",
+  "viewport": {
+    "width": 1182,
+    "height": 920
+  },
+  "flows": {
+    "protection": {
+      "verify": {
+        "screenshot": "ui-qa-evidence/protection-01-verify.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 217,
+            "width": 490,
+            "height": 486
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 54px",
+            "margin": "0px"
+          },
+          "text": "×\n安全验证\n\n请输入验证码验证身份\n\n安全手机\n157****8975\n⌄\n验证码\n发送\n确认"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 339,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "安全验证"
+        },
+        "note": {
+          "rect": {
+            "x": 520,
+            "y": 379,
+            "width": 142,
+            "height": 18
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(36, 38, 41)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "2px",
+            "padding": "0px",
+            "margin": "0px 122px 32px"
+          },
+          "text": "请输入验证码验证身份"
+        },
+        "noteBefore": {
+          "content": "none",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(36, 38, 41)"
+        },
+        "art": {
+          "src": "assets/verify-art.png",
+          "rect": {
+            "x": 545,
+            "y": 241,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": []
+      },
+      "countdownText": "60S",
+      "management": {
+        "screenshot": "ui-qa-evidence/protection-02-management.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 200,
+            "width": 490,
+            "height": 520
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 38px",
+            "margin": "0px"
+          },
+          "text": "×\n登录保护管理\n\n开启游戏登录保护后，登录时需完成验证码\n\n三国杀移动版\n已开启\n三国杀移动版\n未开启\n三国杀移动版\n未开启\n三国杀移动版\n未开启"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 322,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "登录保护管理"
+        },
+        "note": {
+          "rect": {
+            "x": 409,
+            "y": 362,
+            "width": 364,
+            "height": 24
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(255, 110, 6)",
+            "backgroundColor": "rgb(255, 248, 237)",
+            "borderRadius": "2px",
+            "padding": "0px 16px",
+            "margin": "0px 11px"
+          },
+          "text": "开启游戏登录保护后，登录时需完成验证码"
+        },
+        "noteBefore": {
+          "content": "\"i\"",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(255, 110, 6)"
+        },
+        "art": {
+          "src": "assets/lock-art.png",
+          "rect": {
+            "x": 545,
+            "y": 224,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": [
+          {
+            "text": "三国杀移动版\n已开启",
+            "rect": {
+              "x": 398,
+              "y": 418,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未开启",
+            "rect": {
+              "x": 398,
+              "y": 486,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未开启",
+            "rect": {
+              "x": 398,
+              "y": 554,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未开启",
+            "rect": {
+              "x": 398,
+              "y": 622,
+              "width": 386,
+              "height": 44
+            }
+          }
+        ]
+      }
+    },
+    "device": {
+      "verify": {
+        "screenshot": "ui-qa-evidence/device-01-verify.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 217,
+            "width": 490,
+            "height": 486
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 54px",
+            "margin": "0px"
+          },
+          "text": "×\n安全验证\n\n请输入验证码验证身份\n\n安全手机\n157****8975\n⌄\n验证码\n发送\n确认"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 339,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "安全验证"
+        },
+        "note": {
+          "rect": {
+            "x": 520,
+            "y": 379,
+            "width": 142,
+            "height": 18
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(36, 38, 41)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "2px",
+            "padding": "0px",
+            "margin": "0px 122px 32px"
+          },
+          "text": "请输入验证码验证身份"
+        },
+        "noteBefore": {
+          "content": "none",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(36, 38, 41)"
+        },
+        "art": {
+          "src": "assets/verify-art.png",
+          "rect": {
+            "x": 545,
+            "y": 241,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": []
+      },
+      "countdownText": "60S",
+      "management": {
+        "screenshot": "ui-qa-evidence/device-02-management.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 190,
+            "width": 490,
+            "height": 540
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 54px",
+            "margin": "0px"
+          },
+          "text": "×\n登录设备管理\n\n若非本人登录，请及时移除并修改账号安全信息\n以下是您近60天内登录过的设备：\n\nWindows PC\n2026-01-16　中国 上海\n移除\nWindows PC\n2026-01-16　中国 上海\n移除\nWindows PC\n2026-01-16　中国 上海\n移除\nWindows PC\n2026-01-16　中国 上海\n移除"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 312,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "登录设备管理"
+        },
+        "note": {
+          "rect": {
+            "x": 398,
+            "y": 352,
+            "width": 386,
+            "height": 44
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(255, 110, 6)",
+            "backgroundColor": "rgb(255, 248, 237)",
+            "borderRadius": "2px",
+            "padding": "4px 12px",
+            "margin": "0px"
+          },
+          "text": "若非本人登录，请及时移除并修改账号安全信息\n以下是您近60天内登录过的设备："
+        },
+        "noteBefore": {
+          "content": "\"i\"",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(255, 110, 6)"
+        },
+        "art": {
+          "src": "assets/device-art-figma.png",
+          "rect": {
+            "x": 545,
+            "y": 214,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": [
+          {
+            "text": "Windows PC\n2026-01-16　中国 上海\n移除",
+            "rect": {
+              "x": 398,
+              "y": 428,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "Windows PC\n2026-01-16　中国 上海\n移除",
+            "rect": {
+              "x": 398,
+              "y": 496,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "Windows PC\n2026-01-16　中国 上海\n移除",
+            "rect": {
+              "x": 398,
+              "y": 564,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "Windows PC\n2026-01-16　中国 上海\n移除",
+            "rect": {
+              "x": 398,
+              "y": 632,
+              "width": 386,
+              "height": 44
+            }
+          }
+        ]
+      }
+    },
+    "freeze": {
+      "verify": {
+        "screenshot": "ui-qa-evidence/freeze-01-verify.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 217,
+            "width": 490,
+            "height": 486
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 54px",
+            "margin": "0px"
+          },
+          "text": "×\n安全验证\n\n请输入验证码验证身份\n\n安全手机\n157****8975\n⌄\n验证码\n发送\n确认"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 339,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "安全验证"
+        },
+        "note": {
+          "rect": {
+            "x": 520,
+            "y": 379,
+            "width": 142,
+            "height": 18
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(36, 38, 41)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "2px",
+            "padding": "0px",
+            "margin": "0px 122px 32px"
+          },
+          "text": "请输入验证码验证身份"
+        },
+        "noteBefore": {
+          "content": "none",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(36, 38, 41)"
+        },
+        "art": {
+          "src": "assets/verify-art.png",
+          "rect": {
+            "x": 545,
+            "y": 241,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": []
+      },
+      "countdownText": "60S",
+      "management": {
+        "screenshot": "ui-qa-evidence/freeze-02-management.png",
+        "modal": {
+          "rect": {
+            "x": 346,
+            "y": 200,
+            "width": 490,
+            "height": 520
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "24px",
+            "padding": "24px 52px 38px",
+            "margin": "0px"
+          },
+          "text": "×\n登录冻结管理\n\n账号冻结开启后，所有设备均无法登录该游戏\n\n三国杀移动版\n已冻结\n解冻\n三国杀移动版\n未冻结\n冻结\n三国杀移动版\n未冻结\n冻结\n三国杀移动版\n未冻结\n冻结"
+        },
+        "title": {
+          "rect": {
+            "x": 398,
+            "y": 322,
+            "width": 386,
+            "height": 40
+          },
+          "style": {
+            "fontSize": "22px",
+            "fontWeight": "600",
+            "lineHeight": "40px",
+            "color": "rgb(51, 51, 51)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "padding": "0px",
+            "margin": "0px"
+          },
+          "text": "登录冻结管理"
+        },
+        "note": {
+          "rect": {
+            "x": 409,
+            "y": 362,
+            "width": 364,
+            "height": 24
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "18px",
+            "color": "rgb(255, 110, 6)",
+            "backgroundColor": "rgb(255, 248, 237)",
+            "borderRadius": "2px",
+            "padding": "0px 16px",
+            "margin": "0px 11px"
+          },
+          "text": "账号冻结开启后，所有设备均无法登录该游戏"
+        },
+        "noteBefore": {
+          "content": "\"i\"",
+          "width": "16px",
+          "height": "16px",
+          "display": "flex",
+          "color": "rgb(255, 110, 6)"
+        },
+        "art": {
+          "src": "assets/lock-art.png",
+          "rect": {
+            "x": 545,
+            "y": 224,
+            "width": 92,
+            "height": 92
+          }
+        },
+        "rows": [
+          {
+            "text": "三国杀移动版\n已冻结\n解冻",
+            "rect": {
+              "x": 398,
+              "y": 418,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未冻结\n冻结",
+            "rect": {
+              "x": 398,
+              "y": 486,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未冻结\n冻结",
+            "rect": {
+              "x": 398,
+              "y": 554,
+              "width": 386,
+              "height": 44
+            }
+          },
+          {
+            "text": "三国杀移动版\n未冻结\n冻结",
+            "rect": {
+              "x": 398,
+              "y": 622,
+              "width": 386,
+              "height": 44
+            }
+          }
+        ]
+      }
+    }
+  }
+}
