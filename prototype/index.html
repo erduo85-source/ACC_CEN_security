@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>游卡账号中心 - PC 安全管理原型</title>
+  <title>游卡账号中心 - 规划原型</title>
   <style>
     :root {
       --primary: #3774f6;
@@ -975,7 +975,496 @@
       .shell { width: 1100px; grid-template-columns: 250px 810px; gap: 40px; }
       .topbar-inner { max-width: 1100px; }
     }
+
+    /* Five-tab account center extension: keeps the original Figma account-info styling. */
+    .main { min-width: 0; }
+    .page-panel {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .page-panel.active { display: flex; }
+
+    .account-cancel-entry {
+      margin-top: -12px;
+      padding-right: 2px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .account-cancel-entry a {
+      padding: 4px 0;
+      color: rgba(92, 100, 112, .52);
+      font-size: 14px;
+      line-height: 22px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .account-cancel-entry a:hover { color: #e86138; }
+    .page-heading { padding: 2px 2px 0; }
+    .page-heading h1 {
+      margin: 0 0 8px;
+      color: #242629;
+      font-size: 28px;
+      line-height: 38px;
+      font-weight: 700;
+    }
+    .page-heading p {
+      margin: 0;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 22px;
+    }
+    .panel-card,
+    .setting-module {
+      background: #fff;
+      border: 1px solid rgba(232, 238, 244, .82);
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(55, 82, 130, .06);
+    }
+    .security-overview {
+      min-height: 126px;
+      padding: 26px 32px;
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(145,130,255,.14), transparent 34%),
+        linear-gradient(135deg, #fff 0%, #f5f8ff 100%);
+    }
+    .security-overview::after {
+      content: "";
+      position: absolute;
+      right: -54px;
+      top: -92px;
+      width: 300px;
+      height: 300px;
+      background: url("assets/decor-lines.png") center/contain no-repeat;
+      opacity: .09;
+      transform: rotate(18deg);
+    }
+    .score-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #242629;
+      font-size: 18px;
+      background: conic-gradient(#2dd892 0 84%, #e8edf3 84% 100%);
+      position: relative;
+      z-index: 1;
+    }
+    .score-ring::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .score-ring span { position: relative; z-index: 1; }
+    .overview-copy { position: relative; z-index: 1; }
+    .overview-copy h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 26px;
+    }
+    .overview-copy p {
+      margin: 0;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 22px;
+    }
+    .overview-status {
+      position: relative;
+      z-index: 1;
+      color: #22b982;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .setting-module { padding: 28px 32px; }
+    .module-head {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: #eef5ff;
+    }
+    .module-icon.orange { color: var(--warning); background: #fff3e8; }
+    .module-icon.green { color: #20bd82; background: #eafff5; }
+    .module-icon svg { width: 23px; height: 23px; }
+    .module-copy h2 {
+      margin: 0 0 6px;
+      color: rgba(0,0,0,.72);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+    }
+    .module-copy p {
+      margin: 0;
+      color: rgba(29,32,36,.42);
+      font-size: 14px;
+      line-height: 22px;
+    }
+    .control-side {
+      min-width: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .control-status {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .control-status.on { color: #22b982; }
+    .module-detail {
+      margin: 22px 0 0 66px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f2f6;
+    }
+    .detail-label {
+      margin-bottom: 10px;
+      color: rgba(29,32,36,.5);
+      font-size: 13px;
+    }
+    .city-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .city-chip {
+      min-width: 58px;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(29,32,36,.58);
+      background: #f5f7fa;
+      border: 1px solid #edf0f5;
+      font-size: 13px;
+    }
+    .module-tip {
+      margin: 22px 0 18px 66px;
+      padding: 11px 14px;
+      color: #ba650b;
+      background: #fff8ed;
+      border: 1px solid #ffe3bf;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .game-freeze-viewport {
+      margin-left: 66px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 8px;
+      scrollbar-color: #cad4e4 transparent;
+      scrollbar-width: thin;
+    }
+    .freeze-game-row {
+      height: 72px;
+      display: grid;
+      grid-template-columns: 46px 1fr 92px;
+      gap: 14px;
+      align-items: center;
+      border-top: 1px solid #f0f2f6;
+    }
+    .freeze-game-row:first-child { border-top: 0; }
+    .list-game-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: block;
+      object-fit: cover;
+      background: #eef2f7;
+      border: 1px solid #edf0f4;
+    }
+    .freeze-game-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      color: rgba(0,0,0,.72);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .freeze-game-copy span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .freeze-game-copy span.frozen { color: #ff6e06; }
+    .outline-action {
+      height: 34px;
+      min-width: 72px;
+      padding: 0 16px;
+      justify-self: end;
+      border: 1px solid #dbe6fb;
+      border-radius: 8px;
+      color: var(--primary);
+      background: #f3f7ff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .outline-action.danger {
+      color: #e56123;
+      border-color: #ffe0ca;
+      background: #fff7f0;
+    }
+    .security-alert {
+      min-height: 48px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ffd5aa;
+      border-radius: 10px;
+      color: #9c5a22;
+      background: #fff8f0;
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .security-alert svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      color: var(--warning);
+    }
+    .filter-card { padding: 18px 22px; }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-control {
+      height: 38px;
+      min-width: 146px;
+      padding: 0 36px 0 13px;
+      border: 1px solid #e0e6ef;
+      border-radius: 8px;
+      outline: 0;
+      color: rgba(29,32,36,.68);
+      background: #fff;
+      font: inherit;
+      font-size: 13px;
+    }
+    input.filter-control {
+      width: 190px;
+      padding-right: 13px;
+    }
+    .filter-control:focus {
+      border-color: #7aa3fb;
+      box-shadow: 0 0 0 3px rgba(55,116,246,.08);
+    }
+    .solid-action {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .solid-action:hover { background: #2867ec; }
+    .text-action {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: rgba(29,32,36,.52);
+      background: #f5f7fa;
+      font-size: 13px;
+    }
+    .list-card { overflow: hidden; }
+    .date-group { padding: 0 24px; }
+    .date-label {
+      padding: 22px 0 8px;
+      color: rgba(29,32,36,.76);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .record-row {
+      min-height: 88px;
+      display: grid;
+      grid-template-columns: 58px minmax(170px, 1.25fr) minmax(165px, 1fr) minmax(170px, 1.1fr);
+      gap: 16px;
+      align-items: center;
+      border-top: 1px solid #f0f2f6;
+    }
+    .record-row:first-of-type { border-top: 0; }
+    .record-primary strong,
+    .record-cell strong {
+      display: block;
+      margin-bottom: 5px;
+      color: rgba(0,0,0,.72);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .record-primary span,
+    .record-cell span {
+      color: rgba(29,32,36,.42);
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .list-note {
+      padding: 15px 24px;
+      border-top: 1px solid #f0f2f6;
+      color: rgba(29,32,36,.38);
+      background: #fafbfd;
+      font-size: 12px;
+      line-height: 20px;
+    }
+    .empty-state {
+      padding: 68px 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+    .order-list { padding: 0 24px; }
+    .order-row {
+      min-height: 86px;
+      display: grid;
+      grid-template-columns: 58px minmax(210px, 1.45fr) 120px minmax(168px, .9fr);
+      gap: 16px;
+      align-items: center;
+      border-top: 1px solid #f0f2f6;
+    }
+    .order-row:first-child { border-top: 0; }
+    .order-game strong {
+      display: block;
+      margin-bottom: 5px;
+      color: rgba(0,0,0,.72);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .order-game span,
+    .order-number-label {
+      color: rgba(29,32,36,.42);
+      font-size: 13px;
+    }
+    .status-pill {
+      width: fit-content;
+      min-width: 64px;
+      height: 26px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: #18a975;
+      background: #eafff6;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill.refund { color: #e17a1a; background: #fff4e8; }
+    .status-pill.closed { color: #8f96a3; background: #f1f3f6; }
+    .order-number {
+      display: block;
+      margin-top: 5px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .preference-card { padding: 8px 34px; }
+    .preference-row {
+      min-height: 100px;
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      border-top: 1px solid #f0f2f6;
+    }
+    .preference-row:first-child { border-top: 0; }
+    .preference-copy strong {
+      display: block;
+      margin-bottom: 6px;
+      color: rgba(0,0,0,.72);
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .preference-copy span {
+      color: rgba(29,32,36,.4);
+      font-size: 13px;
+      line-height: 21px;
+    }
+    .preference-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .preference-control span {
+      min-width: 40px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+    .preference-control span.on { color: #22b982; }
+    .detail-modal {
+      height: auto;
+      min-height: 448px;
+      padding-top: 32px;
+    }
+    .detail-modal .modal-art {
+      width: 80px;
+      height: 80px;
+    }
+    .detail-grid {
+      margin-top: 24px;
+      padding: 4px 0;
+      border-top: 1px solid #edf0f5;
+    }
+    .detail-row {
+      min-height: 52px;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #f1f3f6;
+      font-size: 13px;
+    }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row span:last-child { color: rgba(29,32,36,.78); }
+    .verify-modal .modal-note {
+      width: auto;
+      min-width: 180px;
+      max-width: 330px;
+      white-space: nowrap;
+    }
+    .nav-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+    }
+    @media (max-width: 1280px) {
+      .record-row {
+        grid-template-columns: 54px minmax(150px,1.15fr) minmax(145px,1fr) minmax(155px,1fr);
+        gap: 12px;
+      }
+      .order-row {
+        grid-template-columns: 54px minmax(190px,1.3fr) 104px minmax(150px,.9fr);
+        gap: 12px;
+      }
+    }
+
   </style>
+  <link rel="stylesheet" href="record-density.css" />
+  <link rel="stylesheet" href="account-switcher.css" />
 </head>
 <body>
   <div class="page">
@@ -985,6 +1474,10 @@
           <span class="brand-logo"><img src="assets/figma-brand-logo.png" alt="游卡" /></span>
           <span>账号中心</span>
         </div>
+        <nav class="page-switcher" aria-label="账号中心页面切换">
+          <a class="active" href="index.html#info" aria-current="page">账号管理</a>
+          <a href="account-service.html">账号服务</a>
+        </nav>
         <div class="user-entry">
           <button class="avatar-button" id="avatarButton" type="button">
             <img class="avatar" src="assets/avatar.png" alt="用户头像" />
@@ -1004,21 +1497,29 @@
       </div>
     </header>
 
+
     <main class="shell">
-      <nav class="side-nav" aria-label="安全管理导航">
-        <button class="nav-item active" type="button" data-target="account">
-          <span class="nav-icon"><img src="assets/icons/nav-account.png" alt="" /></span><span>账号信息</span>
+      <nav class="side-nav" aria-label="账号中心分页导航">
+        <button class="nav-item active" type="button" data-page="info">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2" stroke-width="1.7"/><path d="M5.5 19c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>账号信息</span>
         </button>
-        <button class="nav-item" type="button" data-target="security">
-          <span class="nav-icon"><img src="assets/icons/nav-security.png" alt="" /></span><span>安全信息</span>
+        <button class="nav-item" type="button" data-page="security">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 19 6v5.1c0 4.5-2.7 7.6-7 9.7-4.3-2.1-7-5.2-7-9.7V6l7-2.8Z" stroke-width="1.7"/><path d="m9.3 11.8 1.8 1.8 3.8-4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>账号安全</span>
         </button>
-        <button class="nav-item" type="button" data-target="protection">
-          <span class="nav-icon"><img src="assets/icons/nav-protection.png" alt="" /></span><span>安全防护</span>
+        <button class="nav-item" type="button" data-page="records">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke-width="1.7"/><path d="M12 7.4v5l3.3 2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>登录记录</span>
+        </button>
+        <button class="nav-item" type="button" data-page="orders">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h10v17l-2.5-1.5-2.5 1.5L9.5 19 7 20.5v-17Z" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.7 8h4.6M9.7 12h4.6" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>历史订单</span>
+        </button>
+        <button class="nav-item" type="button" data-page="privacy">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7h9M17 7h2.5M4.5 17H7M10.5 17h9" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.2" cy="7" r="2.1" stroke-width="1.7"/><circle cx="8.8" cy="17" r="2.1" stroke-width="1.7"/></svg></span><span>隐私偏好</span>
         </button>
       </nav>
 
-      <section class="main">
-        <section class="profile-card" id="account">
+      <div class="main">
+        <section class="page-panel active" id="page-info" data-panel="info" role="tabpanel">
+        <section class="profile-card" id="account-profile">
           <div class="profile-head">
             <img class="profile-avatar" src="assets/avatar.png" alt="用户头像" />
             <div>
@@ -1052,7 +1553,7 @@
           </div>
         </section>
 
-        <section class="section-card" id="security">
+        <section class="section-card" id="account-security-summary">
           <div class="section-title">
             <h2>安全信息</h2>
             <span class="help-link">密保问题在哪里？</span>
@@ -1084,40 +1585,195 @@
             </div>
           </div>
         </section>
-
-        <section class="section-card" id="protection">
-          <div class="section-title">
-            <h2>安全防护</h2>
-          </div>
-          <div class="info-list">
-            <div class="info-row">
-              <span class="row-icon green"><img src="assets/icons/row-login-protection.png" alt="" /></span>
-              <div class="row-main">
-                <h3>登录保护</h3>
-                <p>开启后登录游戏时需先完成验证码验证</p>
-              </div>
-              <button class="link-btn row-action" type="button" data-verify="protection">管理</button>
-            </div>
-            <div class="info-row">
-              <span class="row-icon cyan"><img src="assets/icons/row-device.png" alt="" /></span>
-              <div class="row-main">
-                <h3>登录设备</h3>
-                <p>如注意到任何异常现象，请及时更换您的密码</p>
-              </div>
-              <button class="link-btn row-action" type="button" data-verify="device">管理</button>
-            </div>
-            <div class="info-row">
-              <span class="row-icon blue"><img src="assets/icons/row-lock.png" alt="" /></span>
-              <div class="row-main">
-                <h3>登录锁定</h3>
-                <p>当存在被盗风险或长期不使用时，可暂时锁定</p>
-              </div>
-              <button class="link-btn row-action" type="button" data-verify="freeze">管理</button>
-            </div>
-          </div>
+        <div class="account-cancel-entry">
+          <a href="account-cancellation.html">账号注销</a>
+        </div>
         </section>
 
-      </section>
+        <section class="page-panel" id="page-security" data-panel="security" role="tabpanel">
+          <header class="page-heading">
+            <h1>账号安全</h1>
+            <p>管理登录验证、风险提醒和各游戏的登录状态。</p>
+          </header>
+
+          <article class="panel-card security-overview">
+            <div class="score-ring"><span>84</span></div>
+            <div class="overview-copy">
+              <h2>账号当前较安全</h2>
+              <p>安全模式已开启，新设备首次登录需要完成验证码验证。</p>
+            </div>
+            <div class="overview-status" id="protectionCount">3 项防护正在生效</div>
+          </article>
+
+          <article class="setting-module">
+            <div class="module-head">
+              <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3.2 19 6v5.1c0 4.5-2.7 7.6-7 9.7-4.3-2.1-7-5.2-7-9.7V6l7-2.8Z" stroke-width="1.7"/><path d="M12 9v4M12 16h.01" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div class="module-copy">
+                <h2>账号安全模式</h2>
+                <p>开启后，每台新设备首次登录游戏时，都必须完成验证码验证。</p>
+              </div>
+              <div class="control-side">
+                <span class="control-status on" id="securityModeStatus">已开启</span>
+                <button class="switch on" id="securityModeSwitch" type="button" data-sensitive-toggle="securityMode" aria-label="切换账号安全模式" aria-pressed="true"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="setting-module">
+            <div class="module-head">
+              <span class="module-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6.5 16.5h11l-1.2-1.8V10a4.3 4.3 0 0 0-8.6 0v4.7l-1.2 1.8Z" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2.3 2.3 0 0 0 4 0" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div class="module-copy">
+                <h2>异地登录提醒</h2>
+                <p>从非常用城市或新设备登录成功后，将向安全手机发送风险提醒。</p>
+              </div>
+              <div class="control-side">
+                <span class="control-status on" id="remoteAlertStatus">已开启</span>
+                <button class="switch on" id="remoteAlertSwitch" type="button" data-sensitive-toggle="remoteAlert" aria-label="切换异地登录提醒" aria-pressed="true"></button>
+              </div>
+            </div>
+            <div class="module-detail">
+              <div class="detail-label">常用登录城市</div>
+              <div class="city-list">
+                <span class="city-chip">杭州</span>
+                <span class="city-chip">上海</span>
+                <span class="city-chip">北京</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="setting-module">
+            <div class="module-head">
+              <span class="module-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.3" stroke-width="1.7"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10M12 14v2.5" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div class="module-copy">
+                <h2>游戏登录冻结</h2>
+                <p>可单独冻结某款游戏；账号中心仍可正常访问，也不会删除游戏数据。</p>
+              </div>
+              <div class="control-side">
+                <span class="control-status" id="frozenGameCount">1 款已冻结</span>
+              </div>
+            </div>
+            <div class="module-tip">冻结后该游戏在所有设备上都无法登录；解冻并验证身份后即可恢复。</div>
+            <div class="game-freeze-viewport" id="gameFreezeList" aria-label="游戏登录冻结列表"></div>
+          </article>
+        </section>
+
+        <section class="page-panel" id="page-records" data-panel="records" role="tabpanel">
+          <header class="page-heading">
+            <h1>登录记录</h1>
+            <p>展示近 30 天内的登录和账号安全操作，按时间倒序排列。</p>
+          </header>
+          <div class="security-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 21 20H3L12 3Z" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>若存在异常记录，建议尽快修改密码，并开启账号安全模式。</span>
+          </div>
+          <article class="panel-card filter-card">
+            <div class="filter-bar">
+              <select class="filter-control" id="recordTypeFilter" aria-label="操作类型">
+                <option value="">全部操作类型</option>
+                <option value="修改密码">修改密码</option>
+                <option value="手机登录">手机登录</option>
+                <option value="账密登录">账密登录</option>
+                <option value="微信登录">微信登录</option>
+              </select>
+              <select class="filter-control" id="recordGameFilter" aria-label="游戏">
+                <option value="">全部游戏</option>
+                <option value="三国杀移动版">三国杀移动版</option>
+                <option value="游卡账号中心">游卡账号中心</option>
+                <option value="三国杀OL">三国杀OL</option>
+                <option value="指间山海">指间山海</option>
+              </select>
+              <button class="text-action" id="recordReset" type="button">重置</button>
+            </div>
+          </article>
+          <article class="panel-card list-card">
+            <div id="recordList"></div>
+            <div class="list-note">仅展示近 30 天记录。如需核实更早的安全事件，请联系客服。</div>
+          </article>
+        </section>
+
+        <section class="page-panel" id="page-orders" data-panel="orders" role="tabpanel">
+          <header class="page-heading">
+            <h1>历史订单</h1>
+            <p>查询该游卡账号在各游戏中的充值与购买记录。</p>
+          </header>
+          <article class="panel-card filter-card">
+            <div class="filter-bar">
+              <input class="filter-control" id="orderNumberFilter" type="text" placeholder="输入订单号" aria-label="订单号" />
+              <select class="filter-control" id="orderGameFilter" aria-label="游戏">
+                <option value="">全部游戏</option>
+                <option value="三国杀移动版">三国杀移动版</option>
+                <option value="三国杀OL">三国杀OL</option>
+                <option value="指间山海">指间山海</option>
+                <option value="欢乐三国杀">欢乐三国杀</option>
+              </select>
+              <select class="filter-control" id="orderRangeFilter" aria-label="时间范围">
+                <option value="30">近 30 天</option>
+                <option value="90">近 90 天</option>
+                <option value="180">近 180 天</option>
+              </select>
+              <button class="solid-action" id="orderSearch" type="button">查询订单</button>
+              <button class="text-action" id="orderReset" type="button">重置</button>
+            </div>
+          </article>
+          <article class="panel-card list-card">
+            <div class="order-list" id="orderList"></div>
+            <div class="list-note">订单数据为规划原型 Mock 示例，不代表真实充值记录。</div>
+          </article>
+        </section>
+
+        <section class="page-panel" id="page-privacy" data-panel="privacy" role="tabpanel">
+          <header class="page-heading">
+            <h1>隐私偏好</h1>
+            <p>选择希望接收的通知和内容推荐；关闭后可随时重新开启。</p>
+          </header>
+          <article class="panel-card preference-card">
+            <div class="preference-row">
+              <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3.2 19 6v5.1c0 4.5-2.7 7.6-7 9.7-4.3-2.1-7-5.2-7-9.7V6l7-2.8Z" stroke-width="1.7"/><path d="M12 9v4M12 16h.01" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div class="preference-copy">
+                <strong>账号安全通知</strong>
+                <span>接收新设备登录、异地登录和高风险操作提醒。关闭后可能无法及时发现异常。</span>
+              </div>
+              <div class="preference-control">
+                <span class="on" id="securityNoticeStatus">已开启</span>
+                <button class="switch on" type="button" data-pref="securityNotice" aria-label="切换账号安全通知" aria-pressed="true"></button>
+              </div>
+            </div>
+            <div class="preference-row">
+              <span class="module-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" stroke-width="1.7"/><path d="M10 5.8h4M11.2 18h1.6" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div class="preference-copy">
+                <strong>短信接收</strong>
+                <span>接收游戏活动、福利到期和服务变更等短信消息。</span>
+              </div>
+              <div class="preference-control">
+                <span class="on" id="smsStatus">已开启</span>
+                <button class="switch on" type="button" data-pref="sms" aria-label="切换短信接收" aria-pressed="true"></button>
+              </div>
+            </div>
+            <div class="preference-row">
+              <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2" stroke-width="1.7"/><path d="m5 7 7 5 7-5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="preference-copy">
+                <strong>邮件接收</strong>
+                <span>接收版本资讯、活动回顾和账号服务邮件。</span>
+              </div>
+              <div class="preference-control">
+                <span id="emailStatus">已关闭</span>
+                <button class="switch" type="button" data-pref="email" aria-label="切换邮件接收" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="preference-row">
+              <span class="module-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m12 3 1.5 4.4L18 9l-4.5 1.6L12 15l-1.5-4.4L6 9l4.5-1.6L12 3ZM18.5 14.5l.7 2.1 2.1.7-2.1.8-.7 2.1-.8-2.1-2.1-.8 2.1-.7.8-2.1Z" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <div class="preference-copy">
+                <strong>个性化内容推荐</strong>
+                <span>基于已玩游戏和近期活动展示更相关的内容；不会影响基础服务。</span>
+              </div>
+              <div class="preference-control">
+                <span class="on" id="recommendStatus">已开启</span>
+                <button class="switch on" type="button" data-pref="recommend" aria-label="切换个性化内容推荐" aria-pressed="true"></button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
     </main>
 
     <footer class="footer">
@@ -1137,20 +1793,21 @@
 
   <div class="toast" id="toast"></div>
 
+
   <div class="modal-layer" id="verifyLayer" aria-hidden="true">
     <div class="modal verify-modal" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
       <button class="modal-close" type="button" data-close>×</button>
       <img class="modal-art" src="assets/verify-art.png" alt="" />
       <h2 id="verifyTitle">安全验证</h2>
-      <p class="modal-note">请输入验证码验证身份</p>
+      <p class="modal-note" id="verifyNote">重要设置修改前，请验证当前账号身份</p>
       <button class="verify-field" id="methodToggle" type="button">
         <span id="methodLabel">安全手机</span>
         <span class="verify-value" id="methodValue">157****8975</span>
         <span>⌄</span>
       </button>
       <div class="verify-methods" id="methodMenu">
-        <button class="method-option" type="button" data-method="phone" data-label="安全手机" data-value="157****8975"><span>安全手机</span><span>157****8975</span></button>
-        <button class="method-option" type="button" data-method="email" data-label="安全邮箱" data-value="177****277@qq.com"><span>安全邮箱</span><span>177****277@qq.com</span></button>
+        <button class="method-option" type="button" data-method data-label="安全手机" data-value="157****8975"><span>安全手机</span><span>157****8975</span></button>
+        <button class="method-option" type="button" data-method data-label="安全邮箱" data-value="177****277@qq.com"><span>安全邮箱</span><span>177****277@qq.com</span></button>
       </div>
       <div class="verify-field code-field">
         <span>验证码</span>
@@ -1161,33 +1818,12 @@
     </div>
   </div>
 
-  <div class="modal-layer" id="protectionLayer" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="protectionTitle">
+  <div class="modal-layer" id="orderDetailLayer" aria-hidden="true">
+    <div class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="orderDetailTitle">
       <button class="modal-close" type="button" data-close>×</button>
-      <img class="modal-art" src="assets/lock-art.png" alt="" />
-      <h2 id="protectionTitle">登录保护管理</h2>
-      <p class="modal-note">开启游戏登录保护后，登录时需完成验证码</p>
-      <div class="game-list" id="protectionList"></div>
-    </div>
-  </div>
-
-  <div class="modal-layer" id="freezeLayer" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="freezeTitle">
-      <button class="modal-close" type="button" data-close>×</button>
-      <img class="modal-art" src="assets/lock-art.png" alt="" />
-      <h2 id="freezeTitle">登录冻结管理</h2>
-      <p class="modal-note">账号冻结开启后，所有设备均无法登录该游戏</p>
-      <div class="game-list" id="freezeList"></div>
-    </div>
-  </div>
-
-  <div class="modal-layer" id="deviceLayer" aria-hidden="true">
-    <div class="modal device-modal" role="dialog" aria-modal="true" aria-labelledby="deviceTitle">
-      <button class="modal-close" type="button" data-close>×</button>
-      <img class="modal-art" src="assets/device-art-figma.png" alt="" />
-      <h2 id="deviceTitle">登录设备管理</h2>
-      <p class="modal-note">若非本人登录，请及时移除并修改账号安全信息<br>以下是您近60天内登录过的设备：</p>
-      <div class="device-list" id="deviceList"></div>
+      <img class="modal-art" id="orderDetailIcon" src="assets/game-icons/sgs-mobile.png" alt="" />
+      <h2 id="orderDetailTitle">订单详情</h2>
+      <div class="detail-grid" id="orderDetailGrid"></div>
     </div>
   </div>
 
@@ -1204,37 +1840,73 @@
 
   <script>
     const accountId = "31000340592900";
-    const protectionGames = [
-      { id: "sgs-mobile", name: "三国杀移动版", icon: "sgs-mobile.png", on: true },
-      { id: "sgs-yj", name: "三国杀移动版", icon: "yijiang.png", on: false },
-      { id: "sgs-ol", name: "三国杀移动版", icon: "ol.png", on: false },
-      { id: "sgs-mj", name: "三国杀移动版", icon: "mingjiang.png", on: false }
-    ];
+    const state = {
+      securityMode: true,
+      remoteAlert: true,
+      securityNotice: true,
+      sms: true,
+      email: false,
+      recommend: true
+    };
+
     const freezeGames = [
-      { id: "freeze-mobile", name: "三国杀移动版", icon: "sgs-mobile.png", frozen: true },
-      { id: "freeze-yj", name: "三国杀移动版", icon: "yijiang.png", frozen: false },
-      { id: "freeze-ol", name: "三国杀移动版", icon: "ol.png", frozen: false },
-      { id: "freeze-mj", name: "三国杀移动版", icon: "mingjiang.png", frozen: false }
-    ];
-    const loginDevices = [
-      { id: "pc-1", name: "Windows PC", date: "2026-01-16", location: "中国 上海", current: false },
-      { id: "pc-2", name: "Windows PC", date: "2026-01-16", location: "中国 上海", current: false },
-      { id: "pc-3", name: "Windows PC", date: "2026-01-16", location: "中国 上海", current: false },
-      { id: "pc-4", name: "Windows PC", date: "2026-01-16", location: "中国 上海", current: false }
+      { id: "sgs-mobile", name: "三国杀移动版", icon: "sgs-mobile.png", frozen: false },
+      { id: "sgs-ol", name: "三国杀OL", icon: "ol.png", frozen: true },
+      { id: "shanhai", name: "指间山海", icon: "shanhai.png", frozen: false },
+      { id: "huanle", name: "欢乐三国杀", icon: "huanle.png", frozen: false },
+      { id: "yijiang", name: "怒焰三国杀", icon: "yijiang.png", frozen: false },
+      { id: "mingjiang", name: "三国杀名将传", icon: "mingjiang.png", frozen: false },
+      { id: "nuyan", name: "三国杀：一将成名", icon: "nuyan.png", frozen: false },
+      { id: "xiyou", name: "自在西游", icon: "xiyou.png", frozen: false },
+      { id: "langren", name: "狼人对决", icon: "langren.png", frozen: false }
     ];
 
-    let pendingAction = null;
-    let pendingConfirm = null;
-    let timer = null;
-    let seconds = 0;
+    const loginRecords = [
+      { date: "今天", time: "18:01", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "223.166.***.242", location: "上海市", icon: "sgs-mobile.png" },
+      { date: "今天", time: "15:42", type: "微信登录", game: "指间山海", terminal: "华为 Pura 70 Pro", ip: "115.236.***.31", location: "浙江省 杭州市", icon: "shanhai.png" },
+      { date: "今天", time: "09:16", type: "账密登录", game: "游卡账号中心", terminal: "PC Windows · Edge", ip: "115.238.***.110", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "昨天", time: "22:08", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "183.129.***.82", location: "浙江省 杭州市", icon: "ol.png" },
+      { date: "昨天", time: "20:31", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "115.236.***.31", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "昨天", time: "11:20", type: "修改密码", game: "游卡账号中心", terminal: "MacBook Pro · Safari", ip: "101.71.***.19", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "8 月 1 日", time: "21:12", type: "微信登录", game: "指间山海", terminal: "华为 Pura 70 Pro", ip: "101.224.***.67", location: "上海市", icon: "shanhai.png" },
+      { date: "8 月 1 日", time: "18:36", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "115.236.***.62", location: "浙江省 杭州市", icon: "ol.png" },
+      { date: "7 月 30 日", time: "23:14", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "223.104.***.16", location: "北京市", icon: "sgs-mobile.png" },
+      { date: "7 月 29 日", time: "19:06", type: "账密登录", game: "游卡账号中心", terminal: "MacBook Pro · Chrome", ip: "101.71.***.33", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "7 月 27 日", time: "13:45", type: "微信登录", game: "三国杀移动版", terminal: "华为 Pura 70 Pro", ip: "223.166.***.92", location: "上海市", icon: "sgs-mobile.png" },
+      { date: "7 月 24 日", time: "10:18", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "115.238.***.77", location: "浙江省 杭州市", icon: "ol.png" },
+      { date: "7 月 18 日", time: "16:55", type: "手机登录", game: "指间山海", terminal: "小米 17 Pro", ip: "101.224.***.44", location: "上海市", icon: "shanhai.png" },
+      { date: "7 月 12 日", time: "20:09", type: "修改密码", game: "游卡账号中心", terminal: "PC Windows · Edge", ip: "115.236.***.29", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "7 月 6 日", time: "12:32", type: "微信登录", game: "三国杀移动版", terminal: "华为 Pura 70 Pro", ip: "223.104.***.81", location: "北京市", icon: "sgs-mobile.png" }
+    ];
+
+    const orders = [
+      { id: "YK20260802184522601", date: "2026-08-02", time: "18:45", game: "三国杀移动版", icon: "sgs-mobile.png", status: "已完成", product: "元宝 × 6480", amount: "¥648.00" },
+      { id: "YK20260729113209418", date: "2026-07-29", time: "11:32", game: "三国杀OL", icon: "ol.png", status: "已完成", product: "通用点数 × 600", amount: "¥60.00" },
+      { id: "YK20260726190633752", date: "2026-07-26", time: "19:06", game: "指间山海", icon: "shanhai.png", status: "退款中", product: "月卡", amount: "¥30.00" },
+      { id: "YK20260721145810637", date: "2026-07-21", time: "14:58", game: "欢乐三国杀", icon: "huanle.png", status: "已完成", product: "欢乐豆礼包", amount: "¥18.00" },
+      { id: "YK20260718102444390", date: "2026-07-18", time: "10:24", game: "三国杀移动版", icon: "sgs-mobile.png", status: "已完成", product: "豪华月卡", amount: "¥68.00" },
+      { id: "YK20260712092211674", date: "2026-07-12", time: "09:22", game: "三国杀OL", icon: "ol.png", status: "已关闭", product: "通用点数 × 300", amount: "¥30.00" },
+      { id: "YK20260706173350861", date: "2026-07-06", time: "17:33", game: "指间山海", icon: "shanhai.png", status: "已完成", product: "山海令", amount: "¥98.00" },
+      { id: "YK20260618100632543", date: "2026-06-18", time: "10:06", game: "三国杀移动版", icon: "sgs-mobile.png", status: "已退款", product: "元宝 × 1280", amount: "¥128.00" },
+      { id: "YK20260523151944705", date: "2026-05-23", time: "15:19", game: "欢乐三国杀", icon: "huanle.png", status: "已完成", product: "欢乐豆礼包", amount: "¥30.00" },
+      { id: "YK20260409183822147", date: "2026-04-09", time: "18:38", game: "三国杀OL", icon: "ol.png", status: "已完成", product: "武将礼包", amount: "¥88.00" },
+      { id: "YK20260317121036528", date: "2026-03-17", time: "12:10", game: "指间山海", icon: "shanhai.png", status: "已完成", product: "灵玉 × 1980", amount: "¥198.00" },
+      { id: "YK20260216164423811", date: "2026-02-16", time: "16:44", game: "三国杀移动版", icon: "sgs-mobile.png", status: "已完成", product: "周年庆礼包", amount: "¥328.00" }
+    ];
+
+    const pageTitles = {
+      info: "账号信息",
+      security: "账号安全",
+      records: "登录记录",
+      orders: "历史订单",
+      privacy: "隐私偏好"
+    };
 
     const toast = document.getElementById("toast");
     const userMenu = document.getElementById("userMenu");
     const verifyLayer = document.getElementById("verifyLayer");
-    const protectionLayer = document.getElementById("protectionLayer");
-    const freezeLayer = document.getElementById("freezeLayer");
-    const deviceLayer = document.getElementById("deviceLayer");
     const confirmLayer = document.getElementById("confirmLayer");
+    const orderDetailLayer = document.getElementById("orderDetailLayer");
     const confirmMessage = document.getElementById("confirmMessage");
     const confirmSubmit = document.getElementById("confirmSubmit");
     const confirmCancel = document.getElementById("confirmCancel");
@@ -1244,12 +1916,20 @@
     const codeInput = document.getElementById("codeInput");
     const sendCode = document.getElementById("sendCode");
     const verifyConfirm = document.getElementById("verifyConfirm");
+    const verifyNote = document.getElementById("verifyNote");
+
+    let pendingVerifiedAction = null;
+    let pendingConfirm = null;
+    let verifyTimer = null;
+    let verifySeconds = 0;
 
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add("show");
       window.clearTimeout(showToast.timer);
-      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+      showToast.timer = window.setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2200);
     }
 
     function openLayer(layer) {
@@ -1279,240 +1959,354 @@
       codeInput.value = "";
       verifyConfirm.disabled = true;
       methodMenu.classList.remove("open");
-      window.clearInterval(timer);
-      seconds = 0;
+      window.clearInterval(verifyTimer);
+      verifySeconds = 0;
       sendCode.disabled = false;
       sendCode.textContent = "发送";
     }
 
-    function requestVerify(action) {
-      pendingAction = action;
+    function requestVerify(note, action) {
+      pendingVerifiedAction = action;
+      verifyNote.textContent = note || "重要设置修改前，请验证当前账号身份";
       resetVerify();
       openLayer(verifyLayer);
-      codeInput.focus();
+      window.setTimeout(function () { codeInput.focus(); }, 80);
     }
 
-    function completePendingAction() {
-      closeLayer(verifyLayer);
-      if (pendingAction === "protection") {
-        renderProtection();
-        openLayer(protectionLayer);
-      } else if (pendingAction === "freeze") {
-        renderFreeze();
-        openLayer(freezeLayer);
-      } else if (pendingAction === "device") {
-        renderDevices();
-        window.setTimeout(() => openLayer(deviceLayer), 120);
-      } else if (pendingAction === "toast") {
-        showToast(verifyConfirm.dataset.toast || "验证成功，后续流程不在本期范围");
+    function activatePage(page, updateHash) {
+      if (!pageTitles[page]) page = "info";
+      document.querySelectorAll("[data-page]").forEach(function (button) {
+        button.classList.toggle("active", button.dataset.page === page);
+      });
+      document.querySelectorAll("[data-panel]").forEach(function (panel) {
+        panel.classList.toggle("active", panel.dataset.panel === page);
+      });
+      document.title = pageTitles[page] + " - 游卡账号中心";
+      if (updateHash && window.location.hash !== "#" + page) {
+        window.location.hash = page;
       }
-      pendingAction = null;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderProtection() {
-      const list = document.getElementById("protectionList");
-      list.innerHTML = protectionGames.map(game => `
-        <div class="game-row">
-          <span class="game-icon"><img src="assets/game-icons/${game.icon}" alt="" /></span>
-          <div>
-            <div class="game-name">${game.name}</div>
-            <div class="game-status ${game.on ? "on" : ""}">${game.on ? "已开启" : "未开启"}</div>
-          </div>
-          <button class="switch ${game.on ? "on" : ""}" type="button" data-protection="${game.id}" aria-label="切换${game.name}登录保护"></button>
-        </div>
-      `).join("");
+    function renderSecurity() {
+      ["securityMode", "remoteAlert"].forEach(function (key) {
+        const button = document.getElementById(key + "Switch");
+        const status = document.getElementById(key + "Status");
+        const on = state[key];
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-pressed", String(on));
+        status.textContent = on ? "已开启" : "已关闭";
+        status.classList.toggle("on", on);
+      });
+      const activeCount = Number(state.securityMode) + Number(state.remoteAlert) + Number(state.securityNotice);
+      document.getElementById("protectionCount").textContent = activeCount + " 项防护正在生效";
     }
 
-    function renderFreeze() {
-      const list = document.getElementById("freezeList");
-      list.innerHTML = freezeGames.map(game => `
-        <div class="game-row">
-          <span class="game-icon"><img src="assets/game-icons/${game.icon}" alt="" /></span>
-          <div>
-            <div class="game-name">${game.name}</div>
-            <div class="game-status ${game.frozen ? "frozen" : ""}">${game.frozen ? "已冻结" : "未冻结"}</div>
-          </div>
-          <button class="freeze-action" type="button" data-freeze="${game.id}">${game.frozen ? "解冻" : "冻结"}</button>
-        </div>
-      `).join("");
+    function renderFreezeGames() {
+      const list = document.getElementById("gameFreezeList");
+      list.innerHTML = freezeGames.map(function (game) {
+        return '<div class="freeze-game-row">' +
+          '<img class="list-game-icon" src="assets/game-icons/' + game.icon + '" alt="" />' +
+          '<div class="freeze-game-copy"><strong>' + game.name + '</strong><span class="' + (game.frozen ? "frozen" : "") + '">' + (game.frozen ? "已冻结，当前无法登录" : "账号状态正常") + '</span></div>' +
+          '<button class="outline-action ' + (game.frozen ? "" : "danger") + '" type="button" data-freeze-game="' + game.id + '">' + (game.frozen ? "解冻" : "冻结") + '</button>' +
+          '</div>';
+      }).join("");
+      const count = freezeGames.filter(function (game) { return game.frozen; }).length;
+      document.getElementById("frozenGameCount").textContent = count ? count + " 款已冻结" : "全部正常";
     }
 
-    function renderDevices() {
-      const list = document.getElementById("deviceList");
-      list.innerHTML = loginDevices.map(device => `
-        <div class="device-row">
-          <div>
-            <div class="device-name">${device.name}</div>
-            <div class="device-meta">${device.date}<span>　</span>${device.location}</div>
-          </div>
-          <button class="device-action ${device.current ? "current" : ""}" type="button" data-remove-device="${device.id}">移除</button>
-        </div>
-      `).join("");
+    function renderRecords() {
+      const type = document.getElementById("recordTypeFilter").value;
+      const game = document.getElementById("recordGameFilter").value;
+      const filtered = loginRecords.filter(function (item) {
+        return (!type || item.type === type) && (!game || item.game === game);
+      });
+      const list = document.getElementById("recordList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-state">没有符合条件的登录记录</div>';
+        return;
+      }
+      const groups = [];
+      filtered.forEach(function (item) {
+        let group = groups.find(function (candidate) { return candidate.date === item.date; });
+        if (!group) {
+          group = { date: item.date, items: [] };
+          groups.push(group);
+        }
+        group.items.push(item);
+      });
+      list.innerHTML = groups.map(function (group) {
+        const rows = group.items.map(function (item) {
+          return '<div class="record-row">' +
+            '<img class="list-game-icon" src="assets/game-icons/' + item.icon + '" alt="" />' +
+            '<div class="record-primary"><strong>' + item.game + '</strong><span>' + item.terminal + '</span></div>' +
+            '<div class="record-cell"><strong>' + item.type + '</strong><span>' + item.time + '</span></div>' +
+            '<div class="record-cell"><strong>' + item.ip + '</strong><span>' + item.location + '</span></div>' +
+            '</div>';
+        }).join("");
+        return '<section class="date-group"><div class="date-label">' + group.date + '</div>' + rows + '</section>';
+      }).join("");
     }
 
-    document.getElementById("avatarButton").addEventListener("click", (event) => {
+    function getOrderStatusClass(status) {
+      if (status === "退款中" || status === "已退款") return "refund";
+      if (status === "已关闭") return "closed";
+      return "";
+    }
+
+    function getFilteredOrders() {
+      const number = document.getElementById("orderNumberFilter").value.trim().toLowerCase();
+      const game = document.getElementById("orderGameFilter").value;
+      const range = Number(document.getElementById("orderRangeFilter").value || 30);
+      const current = new Date("2026-08-03T12:00:00");
+      return orders.filter(function (order) {
+        const age = Math.floor((current - new Date(order.date + "T12:00:00")) / 86400000);
+        return age <= range &&
+          (!number || order.id.toLowerCase().includes(number)) &&
+          (!game || order.game === game);
+      });
+    }
+
+    function renderOrders() {
+      const filtered = getFilteredOrders();
+      const list = document.getElementById("orderList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty-state">没有找到符合条件的订单</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(function (order) {
+        return '<div class="order-row">' +
+          '<img class="list-game-icon" src="assets/game-icons/' + order.icon + '" alt="" />' +
+          '<div class="order-game"><strong>' + order.game + '</strong><span>' + order.date + " " + order.time + '</span></div>' +
+          '<span class="status-pill ' + getOrderStatusClass(order.status) + '">' + order.status + '</span>' +
+          '<div><span class="order-number-label">订单编号</span><button class="order-number" type="button" data-order-id="' + order.id + '">' + order.id + '</button></div>' +
+          '</div>';
+      }).join("");
+    }
+
+    function renderPreferences() {
+      ["securityNotice", "sms", "email", "recommend"].forEach(function (key) {
+        const button = document.querySelector('[data-pref="' + key + '"]');
+        const status = document.getElementById(key + "Status");
+        const on = state[key];
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-pressed", String(on));
+        status.textContent = on ? "已开启" : "已关闭";
+        status.classList.toggle("on", on);
+      });
+      renderSecurity();
+    }
+
+    function showOrderDetail(order) {
+      document.getElementById("orderDetailIcon").src = "assets/game-icons/" + order.icon;
+      document.getElementById("orderDetailGrid").innerHTML =
+        '<div class="detail-row"><span>充值游戏</span><span>' + order.game + '</span></div>' +
+        '<div class="detail-row"><span>充值内容</span><span>' + order.product + '</span></div>' +
+        '<div class="detail-row"><span>支付金额</span><span>' + order.amount + '</span></div>' +
+        '<div class="detail-row"><span>充值时间</span><span>' + order.date + " " + order.time + '</span></div>' +
+        '<div class="detail-row"><span>订单状态</span><span>' + order.status + '</span></div>' +
+        '<div class="detail-row"><span>订单编号</span><span>' + order.id + '</span></div>';
+      openLayer(orderDetailLayer);
+    }
+
+    document.getElementById("avatarButton").addEventListener("click", function (event) {
       event.stopPropagation();
       userMenu.classList.toggle("open");
     });
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", function (event) {
       if (!event.target.closest(".user-entry")) userMenu.classList.remove("open");
     });
 
-    document.querySelectorAll("[data-target]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        document.getElementById(button.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll("[data-page]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        activatePage(button.dataset.page, true);
       });
     });
 
-    document.querySelectorAll("[data-toast]").forEach(el => {
-      el.addEventListener("click", () => showToast(el.dataset.toast));
+    window.addEventListener("hashchange", function () {
+      activatePage(window.location.hash.slice(1), false);
     });
 
-    document.getElementById("logoutButton").addEventListener("click", (event) => {
+    document.querySelectorAll("[data-toast]").forEach(function (element) {
+      element.addEventListener("click", function () {
+        showToast(element.dataset.toast);
+      });
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", function (event) {
       event.stopPropagation();
       userMenu.classList.remove("open");
       requestConfirm({
         message: "确认要安全退出当前账号吗？退出后，再次访问账号中心需要重新登录。",
         confirmText: "确认退出",
-        onConfirm: () => showToast("退出登录为原型占位，不处理真实登录态")
+        onConfirm: function () { showToast("退出登录为原型占位，不处理真实登录态"); }
       });
     });
 
-    document.querySelectorAll("[data-copy]").forEach(button => {
-      button.addEventListener("click", async (event) => {
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.addEventListener("click", async function (event) {
         event.stopPropagation();
         try {
           await navigator.clipboard.writeText(button.dataset.copy || accountId);
           showToast("账号 ID 已复制");
-        } catch {
+        } catch (error) {
           showToast("账号 ID：" + (button.dataset.copy || accountId));
         }
       });
     });
 
-    document.querySelectorAll("[data-verify]").forEach(button => {
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        verifyConfirm.dataset.toast = button.dataset.toast || "";
-        requestVerify(button.dataset.verify);
+    document.querySelectorAll("[data-sensitive-toggle]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const key = button.dataset.sensitiveToggle;
+        const next = !state[key];
+        const label = key === "securityMode" ? "账号安全模式" : "异地登录提醒";
+        requestVerify("修改" + label + "前，请验证当前账号身份", function () {
+          state[key] = next;
+          renderSecurity();
+          showToast(label + (next ? "已开启" : "已关闭"));
+        });
       });
     });
 
-    document.getElementById("methodToggle").addEventListener("click", () => {
+    document.getElementById("gameFreezeList").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-freeze-game]");
+      if (!button) return;
+      const game = freezeGames.find(function (item) { return item.id === button.dataset.freezeGame; });
+      const nextFrozen = !game.frozen;
+      requestVerify((nextFrozen ? "冻结" : "解冻") + game.name + "前，请验证当前账号身份", function () {
+        game.frozen = nextFrozen;
+        renderFreezeGames();
+        showToast(game.name + (nextFrozen ? "已冻结" : "已解冻"));
+      });
+    });
+
+    document.querySelectorAll("[data-pref]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const key = button.dataset.pref;
+        const next = !state[key];
+        const apply = function () {
+          state[key] = next;
+          renderPreferences();
+          showToast(next ? "接收偏好已开启" : "接收偏好已关闭");
+        };
+        if (key === "securityNotice" && !next) {
+          requestConfirm({
+            message: "关闭后，你可能无法及时收到新设备和异地登录风险提醒。确认关闭账号安全通知吗？",
+            confirmText: "确认关闭",
+            onConfirm: apply
+          });
+        } else {
+          apply();
+        }
+      });
+    });
+
+    document.getElementById("recordTypeFilter").addEventListener("change", renderRecords);
+    document.getElementById("recordGameFilter").addEventListener("change", renderRecords);
+    document.getElementById("recordReset").addEventListener("click", function () {
+      document.getElementById("recordTypeFilter").value = "";
+      document.getElementById("recordGameFilter").value = "";
+      renderRecords();
+    });
+
+    document.getElementById("orderSearch").addEventListener("click", renderOrders);
+    document.getElementById("orderReset").addEventListener("click", function () {
+      document.getElementById("orderNumberFilter").value = "";
+      document.getElementById("orderGameFilter").value = "";
+      document.getElementById("orderRangeFilter").value = "30";
+      renderOrders();
+    });
+    document.getElementById("orderNumberFilter").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") renderOrders();
+    });
+    document.getElementById("orderList").addEventListener("click", function (event) {
+      const button = event.target.closest("[data-order-id]");
+      if (!button) return;
+      const order = orders.find(function (item) { return item.id === button.dataset.orderId; });
+      if (order) showOrderDetail(order);
+    });
+
+    document.getElementById("methodToggle").addEventListener("click", function () {
       methodMenu.classList.toggle("open");
     });
 
-    document.querySelectorAll("[data-method]").forEach(button => {
-      button.addEventListener("click", () => {
+    document.querySelectorAll("[data-method]").forEach(function (button) {
+      button.addEventListener("click", function () {
         methodLabel.textContent = button.dataset.label;
         methodValue.textContent = button.dataset.value;
         methodMenu.classList.remove("open");
       });
     });
 
-    sendCode.addEventListener("click", () => {
-      seconds = 60;
+    sendCode.addEventListener("click", function () {
+      verifySeconds = 60;
       sendCode.disabled = true;
-      sendCode.textContent = `${seconds}S`;
-      showToast("验证码已发送");
-      timer = window.setInterval(() => {
-        seconds -= 1;
-        sendCode.textContent = `${seconds}S`;
-        if (seconds <= 0) {
-          window.clearInterval(timer);
+      sendCode.textContent = verifySeconds + "S";
+      showToast("验证码已发送，原型可输入任意 4 位数字");
+      verifyTimer = window.setInterval(function () {
+        verifySeconds -= 1;
+        sendCode.textContent = verifySeconds + "S";
+        if (verifySeconds <= 0) {
+          window.clearInterval(verifyTimer);
           sendCode.disabled = false;
           sendCode.textContent = "重新发送";
         }
       }, 1000);
     });
 
-    codeInput.addEventListener("input", () => {
+    codeInput.addEventListener("input", function () {
+      codeInput.value = codeInput.value.replace(/\D/g, "");
       verifyConfirm.disabled = codeInput.value.trim().length < 4;
     });
 
-    verifyConfirm.addEventListener("click", () => {
-      completePendingAction();
+    verifyConfirm.addEventListener("click", function () {
+      const action = pendingVerifiedAction;
+      pendingVerifiedAction = null;
+      closeLayer(verifyLayer);
+      if (typeof action === "function") action();
     });
 
-    confirmCancel.addEventListener("click", () => {
-      closeConfirm();
-    });
-
-    confirmSubmit.addEventListener("click", () => {
+    confirmCancel.addEventListener("click", closeConfirm);
+    confirmSubmit.addEventListener("click", function () {
       const action = pendingConfirm;
       closeConfirm();
       if (typeof action === "function") action();
     });
 
-    document.querySelectorAll("[data-close]").forEach(button => {
-      button.addEventListener("click", () => closeLayer(button.closest(".modal-layer")));
+    document.querySelectorAll("[data-close]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        closeLayer(button.closest(".modal-layer"));
+      });
     });
 
-    document.querySelectorAll(".modal-layer").forEach(layer => {
-      layer.addEventListener("click", (event) => {
+    document.querySelectorAll(".modal-layer").forEach(function (layer) {
+      layer.addEventListener("click", function (event) {
         if (event.target !== layer) return;
-        if (layer === confirmLayer) {
-          closeConfirm();
-          return;
-        }
-        closeLayer(layer);
+        if (layer === confirmLayer) closeConfirm();
+        else closeLayer(layer);
       });
     });
 
-    document.getElementById("protectionList").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-protection]");
-      if (!button) return;
-      const game = protectionGames.find(item => item.id === button.dataset.protection);
-      const nextOn = !game.on;
-      requestConfirm({
-        message: nextOn
-          ? "确认开启该游戏的登录保护吗？开启后，使用账号密码登录时，需要先通过短信或邮件验证。"
-          : "确认关闭该游戏的登录保护吗？关闭后，使用账号密码登录时，将不再进行短信或邮件验证。",
-        confirmText: nextOn ? "确认开启" : "确认关闭",
-        onConfirm: () => {
-          game.on = nextOn;
-          renderProtection();
-          showToast(game.on ? "已开启登录保护" : "已关闭登录保护");
-        }
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll(".modal-layer.open").forEach(function (layer) {
+        if (layer === confirmLayer) closeConfirm();
+        else closeLayer(layer);
       });
+      userMenu.classList.remove("open");
     });
 
-    document.getElementById("freezeList").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-freeze]");
-      if (!button) return;
-      const game = freezeGames.find(item => item.id === button.dataset.freeze);
-      const nextFrozen = !game.frozen;
-      requestConfirm({
-        message: nextFrozen
-          ? "确认要冻结该游戏的登录吗？冻结期间，你将无法登录此游戏。"
-          : "确认要解除该游戏的登录冻结吗？解除后，你可以正常登录此游戏。",
-        confirmText: nextFrozen ? "确认冻结" : "确认解冻",
-        onConfirm: () => {
-          game.frozen = nextFrozen;
-          renderFreeze();
-          showToast(game.frozen ? "已冻结该游戏登录" : "已解除该游戏冻结");
-        }
-      });
-    });
-
-    document.getElementById("deviceList").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-remove-device]");
-      if (!button) return;
-      const index = loginDevices.findIndex(item => item.id === button.dataset.removeDevice);
-      if (index < 0) return;
-      requestConfirm({
-        message: "确认要注销该登录设备吗？注销后，该设备上的登录状态将被清除，下次游玩时需重新登录。",
-        confirmText: "确认注销",
-        onConfirm: () => {
-          loginDevices.splice(index, 1);
-          renderDevices();
-          showToast("已注销登录设备");
-        }
-      });
-    });
+    renderSecurity();
+    renderFreezeGames();
+    renderRecords();
+    renderOrders();
+    renderPreferences();
+    activatePage(window.location.hash.slice(1) || "info", false);
+    if (new URLSearchParams(window.location.search).get("cancellation") === "cancelled") {
+      showToast("注销申请已撤销，账号可继续正常使用");
+      window.history.replaceState(null, "", window.location.pathname + "#info");
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,840 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>账号服务 - 游卡安全中心</title>
+  <style>
+    :root {
+      --primary: #3774f6;
+      --primary-end: #9182ff;
+      --text: #292730;
+      --body-text: #48464d;
+      --secondary: #666;
+      --muted: #999;
+      --surface: rgba(255, 255, 255, .75);
+      --border: rgba(218, 226, 239, .86);
+      --danger: #f35d64;
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 1180px; background: #f6f6f6; }
+
+    body {
+      margin: 0;
+      min-width: 1180px;
+      color: var(--text);
+      background: #f6f6f6;
+    }
+
+    button,
+    input,
+    select,
+    textarea { font: inherit; }
+
+    button,
+    a { -webkit-tap-highlight-color: transparent; }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { border: 0; }
+
+    .service-page {
+      min-height: 1080px;
+      overflow: hidden;
+      background-image: url("assets/account-service/service-bg.png");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: 1920px 1080px;
+    }
+
+    .service-header {
+      height: 70px;
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, .8);
+      backdrop-filter: blur(4.7px);
+    }
+
+    .service-header-inner {
+      width: calc(100% - 142px);
+      height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .service-brand {
+      width: 208px;
+      height: 38px;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .service-brand img {
+      width: 208px;
+      height: 38px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .service-switcher {
+      height: 70px;
+      margin-left: auto;
+      margin-right: 280px;
+      display: flex;
+      align-items: stretch;
+      gap: 70px;
+    }
+
+    .service-switcher a {
+      min-width: 72px;
+      padding: 0 4px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 16px;
+      line-height: 40px;
+      transition: color 180ms ease;
+    }
+
+    .service-switcher a:hover,
+    .service-switcher a:focus-visible,
+    .service-switcher a.active { color: var(--primary); }
+
+    .service-switcher a:focus-visible {
+      outline: 2px solid rgba(55, 116, 246, .28);
+      outline-offset: -5px;
+      border-radius: 6px;
+    }
+
+    .service-switcher a.active::after {
+      content: "";
+      width: 36px;
+      height: 3px;
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, var(--primary), var(--primary-end));
+      transform: translateX(-50%);
+    }
+
+    .service-hero {
+      height: 862px;
+      position: relative;
+    }
+
+    .service-intro {
+      width: 470px;
+      position: absolute;
+      top: 134px;
+      left: calc(50% - 500px);
+    }
+
+    .service-intro h1 {
+      margin: 0;
+      color: var(--text);
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .service-intro p {
+      width: 470px;
+      margin: 54px 0 0;
+      color: var(--body-text);
+      font-size: 18px;
+      line-height: 34px;
+      letter-spacing: 1px;
+    }
+
+    .service-grid {
+      width: 1350px;
+      position: absolute;
+      top: 445px;
+      left: calc(50% - 500px);
+      display: grid;
+      grid-template-columns: repeat(4, 300px);
+      gap: 50px;
+    }
+
+    .service-card {
+      width: 300px;
+      height: 350px;
+      padding: 65px 24px 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .52);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--surface);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 18px 42px rgba(111, 143, 170, .14);
+      transform: translateY(-8px);
+    }
+
+    .service-card:focus-visible {
+      outline: 3px solid rgba(55, 116, 246, .28);
+      outline-offset: 4px;
+    }
+
+    .service-card.featured {
+      background: rgba(255, 255, 255, .78);
+      box-shadow: 15px 83px 30px -42px rgba(186, 213, 228, .5);
+      transform: translateY(-20px);
+    }
+
+    .service-card.featured:hover { transform: translateY(-26px); }
+
+    .service-card-icon {
+      width: 66px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .service-card-icon img {
+      max-width: 66px;
+      max-height: 68px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .service-card-icon.unban {
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      background: linear-gradient(162deg, #58c99a 8%, #a8e5d1 88%);
+      box-shadow: 0 9px 20px rgba(70, 190, 142, .15);
+    }
+
+    .service-card-icon.unban svg {
+      width: 42px;
+      height: 42px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(3px 3px 4px rgba(49, 157, 116, .18));
+    }
+
+    .service-card h2 {
+      margin: 27px 0 0;
+      font-size: 20px;
+      line-height: 40px;
+      font-weight: 600;
+    }
+
+    .service-card.featured h2 {
+      color: transparent;
+      background: linear-gradient(90deg, var(--primary), var(--primary-end));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .service-card p {
+      margin: 3px 0 0;
+      color: var(--secondary);
+      font-size: 14px;
+      line-height: 22px;
+      white-space: nowrap;
+    }
+
+    .card-link {
+      width: calc(100% - 64px);
+      position: absolute;
+      left: 32px;
+      bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 22px;
+    }
+
+    .service-card.featured .card-link { color: var(--primary); }
+
+    .card-arrow {
+      width: 16px;
+      height: 16px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .card-arrow svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .customer-service {
+      width: 88px;
+      height: 92px;
+      padding: 0;
+      position: absolute;
+      right: 24px;
+      bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .customer-service img {
+      width: 77px;
+      height: 72px;
+      position: absolute;
+      top: 0;
+      display: block;
+      object-fit: contain;
+    }
+
+    .customer-service span {
+      width: 84px;
+      height: 25px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 35px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-end));
+      font-size: 14px;
+      line-height: 20px;
+      box-shadow: 0 7px 18px rgba(55, 116, 246, .18);
+    }
+
+    .customer-service:focus-visible {
+      outline: 3px solid rgba(55, 116, 246, .28);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+
+    .service-footer {
+      height: 150px;
+      position: relative;
+      z-index: 2;
+      background: #fff;
+    }
+
+    .service-footer-inner {
+      width: 1000px;
+      height: 150px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      width: 145px;
+      height: 42px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .footer-copy {
+      width: 340px;
+      color: #666;
+      text-align: center;
+    }
+
+    .footer-links {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 54px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible { color: var(--primary); }
+
+    .footer-links a:focus-visible {
+      outline: 2px solid rgba(55, 116, 246, .24);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .footer-copy p {
+      margin: 0;
+      font-size: 10px;
+      line-height: 18px;
+    }
+
+    .modal-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: rgba(28, 32, 42, .48);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-layer.open { display: flex; }
+
+    .unban-dialog {
+      width: 520px;
+      padding: 28px 32px 30px;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(40, 54, 87, .2);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 32px;
+      font-weight: 600;
+    }
+
+    .dialog-header p {
+      margin: 6px 0 0;
+      color: var(--secondary);
+      font-size: 13px;
+      line-height: 22px;
+    }
+
+    .dialog-close {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      color: #737985;
+      background: #f5f7fa;
+      cursor: pointer;
+    }
+
+    .dialog-close:hover { color: var(--primary); background: #eef4ff; }
+
+    .dialog-close svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+
+    .unban-form {
+      margin-top: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: #343741;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+
+    .field select,
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #dfe5ee;
+      border-radius: 8px;
+      color: #333;
+      background: #fff;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .field select,
+    .field input {
+      height: 44px;
+      padding: 0 13px;
+    }
+
+    .field textarea {
+      min-height: 94px;
+      padding: 11px 13px;
+      resize: vertical;
+      line-height: 22px;
+    }
+
+    .field select:focus,
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #76a0fb;
+      box-shadow: 0 0 0 3px rgba(55, 116, 246, .1);
+    }
+
+    .field small {
+      color: #969ca8;
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .form-error {
+      min-height: 20px;
+      margin: -4px 0 0;
+      color: #d9474f;
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .dialog-actions {
+      margin-top: 4px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .secondary-button,
+    .primary-button {
+      min-width: 96px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .secondary-button { color: #59606c; background: #f1f4f8; }
+    .secondary-button:hover { background: #e9edf3; }
+    .primary-button { color: #fff; background: var(--primary); }
+    .primary-button:hover { background: #2867ec; }
+
+    .unban-success {
+      padding: 30px 12px 10px;
+      display: none;
+      text-align: center;
+    }
+
+    .unban-success.show { display: block; }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, #3bc58d, #89dfbd);
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .unban-success h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 32px;
+    }
+
+    .unban-success p {
+      margin: 10px auto 24px;
+      color: var(--secondary);
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .toast {
+      max-width: 440px;
+      min-height: 44px;
+      padding: 11px 18px;
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      z-index: 120;
+      border-radius: 10px;
+      color: #fff;
+      background: rgba(36, 39, 47, .92);
+      box-shadow: 0 10px 28px rgba(23, 28, 39, .18);
+      font-size: 14px;
+      line-height: 22px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1800px) {
+      .service-header-inner { width: calc(100% - 96px); }
+      .service-switcher { margin-right: 48px; }
+      .service-intro { left: calc(50% - 675px); }
+      .service-grid { left: 50%; transform: translateX(-50%); }
+    }
+
+    @media (max-width: 1440px) {
+      .service-grid {
+        width: 1260px;
+        grid-template-columns: repeat(4, 285px);
+        gap: 40px;
+      }
+      .service-card { width: 285px; }
+      .service-intro { left: calc(50% - 630px); }
+      .customer-service { right: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="account-service-responsive.css" />
+</head>
+<body>
+  <div class="service-page">
+    <header class="service-header">
+      <div class="service-header-inner">
+        <a class="service-brand" href="index.html#info" aria-label="游卡安全中心">
+          <img src="assets/account-service/service-header-logo.png" alt="游卡安全中心" />
+        </a>
+        <nav class="service-switcher" aria-label="账号中心页面切换">
+          <a href="index.html#info">账号管理</a>
+          <a class="active" href="account-service.html" aria-current="page">账号服务</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="service-hero">
+      <section class="service-intro" aria-labelledby="serviceTitle">
+        <h1 id="serviceTitle">账号服务</h1>
+        <p>游卡账号安全中心，提供账号信息的自助管理服务，轻松解决账号问题。</p>
+      </section>
+
+      <section class="service-grid" aria-label="账号自助服务">
+        <button class="service-card featured" type="button" data-service="appeal" aria-label="进入账号申诉">
+          <span class="service-card-icon"><img src="assets/account-service/icon-appeal.png" alt="" /></span>
+          <h2>账号申诉</h2>
+          <p>提交资料找回被盗丢失的游卡通行证</p>
+          <span class="card-link"><span>查看详情</span><span class="card-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></span></span>
+        </button>
+
+        <button class="service-card" type="button" data-service="account-recovery" aria-label="进入账号找回">
+          <span class="service-card-icon"><img src="assets/account-service/icon-account-recovery.png" alt="" /></span>
+          <h2>账号找回</h2>
+          <p>忘记游卡通行证帐号名从这里找回</p>
+          <span class="card-link"><span>查看详情</span><span class="card-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></span></span>
+        </button>
+
+        <button class="service-card" type="button" data-service="password-reset" aria-label="进入密码重置">
+          <span class="service-card-icon"><img src="assets/account-service/icon-password-reset.png" alt="" /></span>
+          <h2>密码重置</h2>
+          <p>忘记游卡通行证密码从这里找回</p>
+          <span class="card-link"><span>查看详情</span><span class="card-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></span></span>
+        </button>
+
+        <a class="service-card" href="unban-appeal.html" aria-label="进入解封申请">
+          <span class="service-card-icon unban">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="21" width="26" height="20" rx="5"/><path d="M17 21v-6a9 9 0 0 1 16.6-4.8M24 28v6"/><circle cx="24" cy="28" r="2" fill="#fff" stroke="none"/></svg>
+          </span>
+          <h2>解封申请</h2>
+          <p>账号被封禁，可提交资料申请复核</p>
+          <span class="card-link"><span>查看详情</span><span class="card-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></span></span>
+        </a>
+      </section>
+
+      <button class="customer-service" type="button" id="customerService" aria-label="咨询客服">
+        <img src="assets/account-service/service-chatbot.png" alt="" />
+        <span>咨询客服</span>
+      </button>
+    </main>
+
+    <footer class="service-footer">
+      <div class="service-footer-inner">
+        <img class="footer-logo" src="assets/account-service/service-footer-logo.png" alt="游卡" />
+        <div class="footer-copy">
+          <div class="footer-links"><a href="#agreement">用户协议</a><a href="#privacy">隐私协议</a></div>
+          <p>杭州游卡网络技术有限公司&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;版权所有</p>
+          <p>©2016-2024 Hangzhou Yoka Network Technology Co., Ltd</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-layer" id="unbanModal" role="dialog" aria-modal="true" aria-labelledby="unbanTitle">
+    <div class="unban-dialog">
+      <div id="unbanFormView">
+        <div class="dialog-header">
+          <div>
+            <h2 id="unbanTitle">解封申请</h2>
+            <p>提交后将由安全团队复核账号处罚记录，预计 1–3 个工作日反馈。</p>
+          </div>
+          <button class="dialog-close" type="button" data-close-modal aria-label="关闭解封申请">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+          </button>
+        </div>
+        <form class="unban-form" id="unbanForm" novalidate>
+          <div class="field">
+            <label for="unbanGame">选择游戏</label>
+            <select id="unbanGame" required>
+              <option value="">请选择需要申请解封的游戏</option>
+              <option value="三国杀移动版">三国杀移动版</option>
+              <option value="三国杀OL">三国杀OL</option>
+              <option value="指间山海">指间山海</option>
+              <option value="欢乐三国杀">欢乐三国杀</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unbanRole">角色 ID</label>
+            <input id="unbanRole" type="text" placeholder="请输入游戏内角色 ID" autocomplete="off" required />
+            <small>可在游戏角色信息页面中查看。</small>
+          </div>
+          <div class="field">
+            <label for="unbanReason">申请说明</label>
+            <textarea id="unbanReason" placeholder="请简要说明申请复核的原因" required></textarea>
+          </div>
+          <p class="form-error" id="unbanError" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" type="button" data-close-modal>取消</button>
+            <button class="primary-button" type="submit">提交申请</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="unban-success" id="unbanSuccess">
+        <div class="success-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m10 21 7 7 14-16" /></svg></div>
+        <h3>申请已提交</h3>
+        <p>安全团队将在 1–3 个工作日内完成复核，结果将通过账号安全手机短信通知。</p>
+        <button class="primary-button" type="button" id="finishUnban">返回账号服务</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const modal = document.getElementById("unbanModal");
+    const formView = document.getElementById("unbanFormView");
+    const successView = document.getElementById("unbanSuccess");
+    const form = document.getElementById("unbanForm");
+    const error = document.getElementById("unbanError");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    }
+
+    function openUnban() {
+      formView.style.display = "block";
+      successView.classList.remove("show");
+      error.textContent = "";
+      modal.classList.add("open");
+      window.history.replaceState(null, "", window.location.pathname + "#unban");
+      window.setTimeout(function () { document.getElementById("unbanGame").focus(); }, 0);
+    }
+
+    function closeUnban() {
+      modal.classList.remove("open");
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
+    document.querySelectorAll("[data-service]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        if (card.dataset.service === "unban") {
+          openUnban();
+          return;
+        }
+        const messages = {
+          appeal: "账号申诉流程为原型占位，本次新增功能请体验“解封申请”",
+          "account-recovery": "账号找回流程为原型占位",
+          "password-reset": "密码重置流程为原型占位"
+        };
+        showToast(messages[card.dataset.service]);
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(function (button) {
+      button.addEventListener("click", closeUnban);
+    });
+
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeUnban();
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const game = document.getElementById("unbanGame").value;
+      const role = document.getElementById("unbanRole").value.trim();
+      const reason = document.getElementById("unbanReason").value.trim();
+      if (!game || !role || !reason) {
+        error.textContent = "请完整填写游戏、角色 ID 和申请说明后再提交。";
+        return;
+      }
+      error.textContent = "";
+      formView.style.display = "none";
+      successView.classList.add("show");
+    });
+
+    document.getElementById("finishUnban").addEventListener("click", function () {
+      form.reset();
+      closeUnban();
+      showToast("解封申请已提交，可在短信通知中查看处理结果");
+    });
+
+    document.getElementById("customerService").addEventListener("click", function () {
+      showToast("在线客服接入为原型占位");
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeUnban();
+    });
+
+    if (window.location.hash === "#unban") openUnban();
+  </script>
+</body>
+</html>
