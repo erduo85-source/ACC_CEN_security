@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
@@ -1081,10 +1081,20 @@
     .overview-status {
       position: relative;
       z-index: 1;
+      justify-self: end;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 8px;
       color: #22b982;
+      background: transparent;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease;
     }
+    .overview-status::after { content: "›"; margin-left: 6px; font-size: 18px; line-height: 1; }
+    .overview-status:hover { color: #159a6b; background: rgba(45,216,146,.08); }
     .setting-module { padding: 28px 32px; }
     .module-head {
       display: grid;
@@ -1300,12 +1310,42 @@
     .record-row {
       min-height: 88px;
       display: grid;
-      grid-template-columns: 58px minmax(170px, 1.25fr) minmax(165px, 1fr) minmax(170px, 1.1fr);
+      grid-template-columns: 48px minmax(190px, 1.25fr) minmax(150px, 1fr) minmax(170px, 1.1fr);
       gap: 16px;
       align-items: center;
       border-top: 1px solid #f0f2f6;
     }
     .record-row:first-of-type { border-top: 0; }
+    .record-device-icon {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 11px;
+      color: #3978f6;
+      background: #edf4ff;
+      border: 1px solid rgba(57,120,246,.08);
+    }
+    .record-device-icon.pc {
+      color: #169c8d;
+      background: #eaf9f6;
+      border-color: rgba(22,156,141,.08);
+    }
+    .record-device-icon.browser {
+      color: #7567e8;
+      background: #f1efff;
+      border-color: rgba(117,103,232,.08);
+    }
+    .record-device-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .record-primary strong,
     .record-cell strong {
       display: block;
@@ -1321,6 +1361,7 @@
       font-size: 13px;
       line-height: 20px;
     }
+
     .list-note {
       padding: 15px 24px;
       border-top: 1px solid #f0f2f6;
@@ -1446,6 +1487,175 @@
       max-width: 330px;
       white-space: nowrap;
     }
+    body.faq-open { overflow: hidden; }
+    .faq-float {
+      position: fixed;
+      right: max(28px, calc((100vw - 1180px) / 2 - 112px));
+      bottom: 78px;
+      z-index: 40;
+      width: 113px;
+      height: 93px;
+      padding: 0;
+      border-radius: 24px;
+      filter: drop-shadow(0 12px 22px rgba(55, 82, 160, .18));
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .faq-float:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 16px 28px rgba(55, 82, 160, .26));
+    }
+    .faq-float:focus-visible {
+      outline: 3px solid rgba(55, 116, 246, .28);
+      outline-offset: 4px;
+    }
+    .faq-float img {
+      position: absolute;
+      left: 11px;
+      top: 0;
+      width: 91px;
+      height: 93px;
+      object-fit: contain;
+    }
+    .faq-float-label {
+      position: absolute;
+      left: 15px;
+      top: 62px;
+      width: 84px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 36px;
+      color: #fff;
+      background: linear-gradient(90deg, #3774f6, #9182ff);
+      font-size: 14px;
+      line-height: 20px;
+      white-space: nowrap;
+    }
+    .faq-layer {
+      z-index: 90;
+      background: rgba(0, 0, 0, .3);
+      padding: 28px 48px;
+    }
+    .faq-dialog {
+      width: min(1012px, calc(100vw - 96px));
+      height: min(831px, calc(100vh - 56px));
+      min-height: 620px;
+      position: relative;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: 32px 82px 38px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff url("assets/faq-modal-bg.svg") top center / 100% auto no-repeat;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .24);
+    }
+    .faq-title {
+      margin: 0;
+      color: #111;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .faq-close {
+      position: absolute;
+      right: 24px;
+      top: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .faq-close::before,
+    .faq-close::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 15px;
+      width: 14px;
+      height: 2px;
+      border-radius: 1px;
+      background: #7f828a;
+    }
+    .faq-close::before { transform: rotate(45deg); }
+    .faq-close::after { transform: rotate(-45deg); }
+    .faq-close:hover { background: rgba(127, 130, 138, .08); }
+    .faq-list {
+      margin-top: 24px;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #dfe3eb transparent;
+    }
+    .faq-item { border-bottom: 1px solid #eaeaea; }
+    .faq-question {
+      width: 100%;
+      min-height: 69px;
+      padding: 0 34px 0 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: #111;
+      text-align: left;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+    }
+    .faq-question::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      background: url("assets/faq-chevron.svg") center / 16px 16px no-repeat;
+    }
+    .faq-question[aria-expanded="true"] { min-height: 52px; }
+    .faq-question[aria-expanded="true"]::after { background-image: url("assets/faq-chevron-open.svg"); }
+    .faq-answer {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      padding: 0 34px 20px 0;
+    }
+    .faq-item.open .faq-answer { display: grid; }
+    .faq-answer-block { min-width: 0; }
+    .faq-answer-block span {
+      display: block;
+      margin-bottom: 5px;
+      color: #9296a0;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .faq-answer-block p {
+      margin: 0;
+      color: #3c3c43;
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 400;
+    }
+    .faq-ack {
+      width: 386px;
+      height: 56px;
+      margin: 28px auto 0;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #3774f6, #9182ff);
+      color: #fff;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(69, 105, 246, .2);
+    }
+    .faq-ack:hover { filter: brightness(1.03); }
+    @media (max-height: 720px) {
+      .faq-dialog {
+        min-height: 0;
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+      .faq-list { margin-top: 16px; }
+      .faq-ack { margin-top: 18px; }
+    }
     .nav-icon svg {
       width: 21px;
       height: 21px;
@@ -1453,7 +1663,7 @@
     }
     @media (max-width: 1280px) {
       .record-row {
-        grid-template-columns: 54px minmax(150px,1.15fr) minmax(145px,1fr) minmax(155px,1fr);
+        grid-template-columns: 44px minmax(170px,1.15fr) minmax(130px,1fr) minmax(155px,1fr);
         gap: 12px;
       }
       .order-row {
@@ -1519,6 +1729,15 @@
 
       <div class="main">
         <section class="page-panel active" id="page-info" data-panel="info" role="tabpanel">
+        <article class="panel-card security-overview">
+          <div class="score-ring"><span>84</span></div>
+          <div class="overview-copy">
+            <h2>账号当前较安全</h2>
+            <p>安全模式已开启，新设备首次登录需要完成验证码验证。</p>
+          </div>
+          <button class="overview-status" id="protectionCount" type="button" aria-label="查看账号安全，3 项防护正在生效">3 项防护正在生效</button>
+        </article>
+
         <section class="profile-card" id="account-profile">
           <div class="profile-head">
             <img class="profile-avatar" src="assets/avatar.png" alt="用户头像" />
@@ -1552,6 +1771,7 @@
             </div>
           </div>
         </section>
+
 
         <section class="section-card" id="account-security-summary">
           <div class="section-title">
@@ -1596,14 +1816,6 @@
             <p>管理登录验证、风险提醒和各游戏的登录状态。</p>
           </header>
 
-          <article class="panel-card security-overview">
-            <div class="score-ring"><span>84</span></div>
-            <div class="overview-copy">
-              <h2>账号当前较安全</h2>
-              <p>安全模式已开启，新设备首次登录需要完成验证码验证。</p>
-            </div>
-            <div class="overview-status" id="protectionCount">3 项防护正在生效</div>
-          </article>
 
           <article class="setting-module">
             <div class="module-head">
@@ -1793,6 +2005,20 @@
 
   <div class="toast" id="toast"></div>
 
+  <button class="faq-float" id="faqFloatingButton" type="button" aria-haspopup="dialog" aria-controls="faqLayer">
+    <img src="assets/faq-floating.png" alt="" width="91" height="93" />
+    <span class="faq-float-label">常见问题</span>
+  </button>
+
+  <div class="modal-layer faq-layer" id="faqLayer" aria-hidden="true">
+    <section class="faq-dialog" role="dialog" aria-modal="true" aria-labelledby="faqTitle" tabindex="-1">
+      <button class="faq-close" id="faqCloseButton" type="button" aria-label="关闭常见问题"></button>
+      <h2 class="faq-title" id="faqTitle">常见问题</h2>
+      <div class="faq-list" id="faqList"></div>
+      <button class="faq-ack" id="faqAckButton" type="button">我知道了</button>
+    </section>
+  </div>
+
 
   <div class="modal-layer" id="verifyLayer" aria-hidden="true">
     <div class="modal verify-modal" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
@@ -1864,18 +2090,18 @@
     const loginRecords = [
       { date: "今天", time: "18:01", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "223.166.***.242", location: "上海市", icon: "sgs-mobile.png" },
       { date: "今天", time: "15:42", type: "微信登录", game: "指间山海", terminal: "华为 Pura 70 Pro", ip: "115.236.***.31", location: "浙江省 杭州市", icon: "shanhai.png" },
-      { date: "今天", time: "09:16", type: "账密登录", game: "游卡账号中心", terminal: "PC Windows · Edge", ip: "115.238.***.110", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "今天", time: "09:16", type: "账密登录", game: "三国杀移动版", terminal: "PC Windows · Edge", ip: "115.238.***.110", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
       { date: "昨天", time: "22:08", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "183.129.***.82", location: "浙江省 杭州市", icon: "ol.png" },
       { date: "昨天", time: "20:31", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "115.236.***.31", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
-      { date: "昨天", time: "11:20", type: "修改密码", game: "游卡账号中心", terminal: "MacBook Pro · Safari", ip: "101.71.***.19", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "昨天", time: "11:20", type: "修改密码", game: "三国杀移动版", terminal: "MacBook Pro · Safari", ip: "101.71.***.19", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
       { date: "8 月 1 日", time: "21:12", type: "微信登录", game: "指间山海", terminal: "华为 Pura 70 Pro", ip: "101.224.***.67", location: "上海市", icon: "shanhai.png" },
       { date: "8 月 1 日", time: "18:36", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "115.236.***.62", location: "浙江省 杭州市", icon: "ol.png" },
       { date: "7 月 30 日", time: "23:14", type: "手机登录", game: "三国杀移动版", terminal: "小米 17 Pro", ip: "223.104.***.16", location: "北京市", icon: "sgs-mobile.png" },
-      { date: "7 月 29 日", time: "19:06", type: "账密登录", game: "游卡账号中心", terminal: "MacBook Pro · Chrome", ip: "101.71.***.33", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "7 月 29 日", time: "19:06", type: "账密登录", game: "三国杀移动版", terminal: "MacBook Pro · Chrome", ip: "101.71.***.33", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
       { date: "7 月 27 日", time: "13:45", type: "微信登录", game: "三国杀移动版", terminal: "华为 Pura 70 Pro", ip: "223.166.***.92", location: "上海市", icon: "sgs-mobile.png" },
       { date: "7 月 24 日", time: "10:18", type: "账密登录", game: "三国杀OL", terminal: "PC Windows", ip: "115.238.***.77", location: "浙江省 杭州市", icon: "ol.png" },
       { date: "7 月 18 日", time: "16:55", type: "手机登录", game: "指间山海", terminal: "小米 17 Pro", ip: "101.224.***.44", location: "上海市", icon: "shanhai.png" },
-      { date: "7 月 12 日", time: "20:09", type: "修改密码", game: "游卡账号中心", terminal: "PC Windows · Edge", ip: "115.236.***.29", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
+      { date: "7 月 12 日", time: "20:09", type: "修改密码", game: "三国杀移动版", terminal: "PC Windows · Edge", ip: "115.236.***.29", location: "浙江省 杭州市", icon: "sgs-mobile.png" },
       { date: "7 月 6 日", time: "12:32", type: "微信登录", game: "三国杀移动版", terminal: "华为 Pura 70 Pro", ip: "223.104.***.81", location: "北京市", icon: "sgs-mobile.png" }
     ];
 
@@ -1894,6 +2120,16 @@
       { id: "YK20260216164423811", date: "2026-02-16", time: "16:44", game: "三国杀移动版", icon: "sgs-mobile.png", status: "已完成", product: "周年庆礼包", amount: "¥328.00" }
     ];
 
+    const faqItems = [
+      { feature: "账号注销", problem: "缺少账号退出渠道", approach: "提供身份核验、注销申请和冷静期", purpose: "保障注销权利，防止恶意及误操作注销" },
+      { feature: "安全模式", problem: "新设备可能被他人登录", approach: "新设备首次登录强制验证", purpose: "降低盗号风险，保护账号资产" },
+      { feature: "异地登录提醒", problem: "异常登录难以及时发现", approach: "识别异地登录并发送提醒", purpose: "帮助玩家及时发现风险并止损" },
+      { feature: "游戏冻结/解冻", problem: "账号异常后无法快速限制登录", approach: "支持按游戏冻结或恢复登录", purpose: "阻止异常登录，减少游戏资产损失" },
+      { feature: "登录记录", problem: "登录行为无法查询和追溯", approach: "展示设备、时间、方式、IP等信息", purpose: "帮助玩家识别并追溯异常登录" },
+      { feature: "历史订单", problem: "消费记录分散，订单问题定位慢", approach: "支持玩家自助查询历史订单", purpose: "快速定位客诉订单问题" },
+      { feature: "隐私偏好", problem: "玩家缺少消息和隐私控制能力", approach: "提供邮件、短信等通知开关", purpose: "增强账号控制信任，满足合规要求" },
+      { feature: "解封申请", problem: "封禁误判缺少便捷申诉渠道", approach: "支持查询封禁状态并提交材料", purpose: "降低误封影响，提升风控处置可控性" }
+    ];
     const pageTitles = {
       info: "账号信息",
       security: "账号安全",
@@ -1907,6 +2143,11 @@
     const verifyLayer = document.getElementById("verifyLayer");
     const confirmLayer = document.getElementById("confirmLayer");
     const orderDetailLayer = document.getElementById("orderDetailLayer");
+    const faqLayer = document.getElementById("faqLayer");
+    const faqList = document.getElementById("faqList");
+    const faqFloatingButton = document.getElementById("faqFloatingButton");
+    const faqCloseButton = document.getElementById("faqCloseButton");
+    const faqAckButton = document.getElementById("faqAckButton");
     const confirmMessage = document.getElementById("confirmMessage");
     const confirmSubmit = document.getElementById("confirmSubmit");
     const confirmCancel = document.getElementById("confirmCancel");
@@ -1922,6 +2163,7 @@
     let pendingConfirm = null;
     let verifyTimer = null;
     let verifySeconds = 0;
+    let faqReturnFocus = null;
 
     function showToast(message) {
       toast.textContent = message;
@@ -1940,6 +2182,14 @@
     function closeLayer(layer) {
       layer.classList.remove("open");
       layer.setAttribute("aria-hidden", "true");
+      if (layer === faqLayer) {
+        document.body.classList.remove("faq-open");
+        const returnTarget = faqReturnFocus;
+        faqReturnFocus = null;
+        if (returnTarget instanceof HTMLElement && document.contains(returnTarget)) {
+          window.setTimeout(function () { returnTarget.focus(); }, 0);
+        }
+      }
     }
 
     function requestConfirm(options) {
@@ -1999,7 +2249,9 @@
         status.classList.toggle("on", on);
       });
       const activeCount = Number(state.securityMode) + Number(state.remoteAlert) + Number(state.securityNotice);
-      document.getElementById("protectionCount").textContent = activeCount + " 项防护正在生效";
+      const protectionCount = document.getElementById("protectionCount");
+      protectionCount.textContent = activeCount + " 项防护正在生效";
+      protectionCount.setAttribute("aria-label", "查看账号安全，当前有 " + activeCount + " 项防护正在生效");
     }
 
     function renderFreezeGames() {
@@ -2013,6 +2265,24 @@
       }).join("");
       const count = freezeGames.filter(function (game) { return game.frozen; }).length;
       document.getElementById("frozenGameCount").textContent = count ? count + " 款已冻结" : "全部正常";
+    }
+
+    const recordDeviceIcons = {
+      mobile: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"></rect><path d="M10.5 5h3"></path><path d="M11.2 18.5h1.6"></path></svg>',
+      pc: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>',
+      browser: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="2.5"></rect><path d="M2.5 8h19"></path><circle cx="6" cy="5.5" r=".7" fill="currentColor" stroke="none"></circle><circle cx="8.5" cy="5.5" r=".7" fill="currentColor" stroke="none"></circle><circle cx="12" cy="14.5" r="4"></circle><path d="M8 14.5h8"></path><path d="M12 10.5c1.2 1.2 1.8 2.5 1.8 4s-.6 2.8-1.8 4"></path><path d="M12 10.5c-1.2 1.2-1.8 2.5-1.8 4s.6 2.8 1.8 4"></path></svg>'
+    };
+
+    function getRecordDeviceKind(terminal) {
+      if (/(Edge|Safari|Chrome|浏览器)/i.test(terminal)) return "browser";
+      if (/(PC|Windows|MacBook|Mac|启动器)/i.test(terminal)) return "pc";
+      return "mobile";
+    }
+
+    function getRecordDeviceLabel(kind) {
+      if (kind === "browser") return "浏览器账号中心";
+      if (kind === "pc") return "电脑 PC 启动器";
+      return "手机移动端";
     }
 
     function renderRecords() {
@@ -2037,11 +2307,12 @@
       });
       list.innerHTML = groups.map(function (group) {
         const rows = group.items.map(function (item) {
+          const deviceKind = getRecordDeviceKind(item.terminal);
           return '<div class="record-row">' +
-            '<img class="list-game-icon" src="assets/game-icons/' + item.icon + '" alt="" />' +
-            '<div class="record-primary"><strong>' + item.game + '</strong><span>' + item.terminal + '</span></div>' +
-            '<div class="record-cell"><strong>' + item.type + '</strong><span>' + item.time + '</span></div>' +
-            '<div class="record-cell"><strong>' + item.ip + '</strong><span>' + item.location + '</span></div>' +
+            '<span class="record-device-icon ' + deviceKind + '" role="img" aria-label="' + getRecordDeviceLabel(deviceKind) + '">' + recordDeviceIcons[deviceKind] + '</span>' +
+            '<div class="record-primary"><strong>' + item.terminal + '</strong><span>' + item.game + '</span></div>' +
+            '<div class="record-cell"><strong>' + item.time + '</strong><span>' + item.type + '</span></div>' +
+            '<div class="record-cell"><strong>' + item.location + '</strong><span>中国</span></div>' +
             '</div>';
         }).join("");
         return '<section class="date-group"><div class="date-label">' + group.date + '</div>' + rows + '</section>';
@@ -2097,18 +2368,55 @@
       renderSecurity();
     }
 
+    function setFaqOpen(activeIndex) {
+      faqList.querySelectorAll(".faq-item").forEach(function (item, index) {
+        const isOpen = index === activeIndex;
+        item.classList.toggle("open", isOpen);
+        const button = item.querySelector(".faq-question");
+        const answer = item.querySelector(".faq-answer");
+        button.setAttribute("aria-expanded", String(isOpen));
+        answer.hidden = !isOpen;
+      });
+    }
+
+    function renderFaqs() {
+      faqList.innerHTML = faqItems.map(function (item, index) {
+        return '<article class="faq-item' + (index === 0 ? ' open' : '') + '">' +
+          '<button class="faq-question" type="button" data-faq-index="' + index + '" aria-expanded="' + (index === 0) + '" aria-controls="faqAnswer' + index + '">' + item.feature + '</button>' +
+          '<div class="faq-answer" id="faqAnswer' + index + '" role="region"' + (index === 0 ? '' : ' hidden') + '>' +
+            '<div class="faq-answer-block"><span>解决的问题</span><p>' + item.problem + '</p></div>' +
+            '<div class="faq-answer-block"><span>解决的思路</span><p>' + item.approach + '</p></div>' +
+            '<div class="faq-answer-block"><span>希望达到的目的</span><p>' + item.purpose + '</p></div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+      faqList.querySelectorAll("[data-faq-index]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const index = Number(button.dataset.faqIndex);
+          setFaqOpen(button.getAttribute("aria-expanded") === "true" ? -1 : index);
+        });
+      });
+    }
+
+    function openFaq() {
+      faqReturnFocus = document.activeElement;
+      document.body.classList.add("faq-open");
+      openLayer(faqLayer);
+      window.setTimeout(function () { faqCloseButton.focus(); }, 0);
+    }
     function showOrderDetail(order) {
       document.getElementById("orderDetailIcon").src = "assets/game-icons/" + order.icon;
       document.getElementById("orderDetailGrid").innerHTML =
         '<div class="detail-row"><span>充值游戏</span><span>' + order.game + '</span></div>' +
-        '<div class="detail-row"><span>充值内容</span><span>' + order.product + '</span></div>' +
-        '<div class="detail-row"><span>支付金额</span><span>' + order.amount + '</span></div>' +
         '<div class="detail-row"><span>充值时间</span><span>' + order.date + " " + order.time + '</span></div>' +
         '<div class="detail-row"><span>订单状态</span><span>' + order.status + '</span></div>' +
         '<div class="detail-row"><span>订单编号</span><span>' + order.id + '</span></div>';
       openLayer(orderDetailLayer);
     }
 
+    faqFloatingButton.addEventListener("click", openFaq);
+    faqCloseButton.addEventListener("click", function () { closeLayer(faqLayer); });
+    faqAckButton.addEventListener("click", function () { closeLayer(faqLayer); });
     document.getElementById("avatarButton").addEventListener("click", function (event) {
       event.stopPropagation();
       userMenu.classList.toggle("open");
@@ -2122,6 +2430,10 @@
       button.addEventListener("click", function () {
         activatePage(button.dataset.page, true);
       });
+    });
+
+    document.getElementById("protectionCount").addEventListener("click", function () {
+      activatePage("security", true);
     });
 
     window.addEventListener("hashchange", function () {
@@ -2297,6 +2609,7 @@
       userMenu.classList.remove("open");
     });
 
+    renderFaqs();
     renderSecurity();
     renderFreezeGames();
     renderRecords();
